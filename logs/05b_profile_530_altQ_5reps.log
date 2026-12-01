@@ -1,0 +1,6 @@
+=== PROBE 1: ALL 2^15 = 32,768 ALTERNATING Q's ON ALL 5 ORBIT REPS (s0=s1=s2=0) ===
+  sid=  0 (ALL 32,768 alt Q's): n5,n6,n7>0: 16384 | Q's WITH TRIPLE = 0 (tot_triples=0)
+  sid=  2 (ALL 32,768 alt Q's): n5,n6,n7>0: 16384 | Q's WITH TRIPLE = 0 (tot_triples=0)
+  sid= 18 (ALL 32,768 alt Q's): n5,n6,n7>0: 16384 | Q's WITH TRIPLE = 0 (tot_triples=0)
+  sid= 19 (ALL 32,768 alt Q's): n5,n6,n7>0: 16384 | Q's WITH TRIPLE = 0 (tot_triples=0)
+  sid=122 (ALL 32,768 alt Q's): n5,n6,n7>0: 16384 | Q's WITH TRIPLE = 0 (tot_triples=0)

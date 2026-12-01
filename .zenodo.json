@@ -1,0 +1,46 @@
+{
+  "title": "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We prove unconditionally—with zero symmetry assumptions, zero nonlinearity assumptions, and zero random sampling—that <strong>no quadratic almost perfect nonlinear (APN) function F : F<sub>2</sub><sup>8</sup> → F<sub>2</sub><sup>8</sup> is CCZ-equivalent to a permutation of F<sub>2</sub><sup>8</sup></strong>.</p><p>Working directly on the complementary 8-dimensional Walsh-zero subspaces Z<sub>1</sub> ⊕ Z<sub>2</sub> = F<sub>2</sub><sup>16</sup> characterizing CCZ-equivalence to a bijection, we combine the quadratic 8-bit non-bent Diophantine bound (|W<sub>1</sub> ∪ W<sub>2</sub> \\ {0}| ≤ 85) with a general even-dimension exclusion of one-dimensional projection intersections (dim(W<sub>1</sub> ∩ W<sub>2</sub>) ≠ 1) to reduce all possibilities to five dimension profiles (d<sub>1</sub>, d<sub>2</sub>, d<sub>∩</sub>) ∈ {(6,2,0), (6,4,2), (5,5,2), (5,3,0), (4,4,0)}. Exact alternating-matrix classifications in Alt<sub>6</sub>(F<sub>2</sub>) and Alt<sub>5</sub>(F<sub>2</sub>) eliminate the four unbalanced profiles, leaving (4,4,0) as the sole survivor. Hyperbolic Pfaffian isotropicity in Alt<sub>4</sub>(F<sub>2</sub>) splits (4,4,0) into exactly three branches—(0,0), (Alt<sub>3</sub>,0), and (Alt<sub>3</sub>,Alt<sub>3</sub>)—which reduce via GL<sub>4</sub>(F<sub>2</sub>)<sup>3</sup> orbit classification, PG(3,2) hyperplane averaging, Fano PG(2,2) max-cap covering, and 35-bucket rank-2 incidence to zero-gap finite exact exhaustions returning zero survivors across all 10,613 exact automorphism orbits (526,132,988 three-dimensional triples) of (Alt<sub>3</sub>,Alt<sub>3</sub>) and all nine GL<sub>4</sub>(F<sub>2</sub>)<sup>3</sup> orbits of (0,0) and (Alt<sub>3</sub>,0).</p><p><strong>Formal Verification &amp; Reproducibility:</strong> All 56 core structural theorems, orbit verifications, covering bounds, and arithmetic accounting identities are formally machine-checked in 10 standalone zero-Mathlib Lean 4.15.0 modules (<code>lean/src/</code>) bridged to a Comparator-verified 12-theorem specification (<code>lean/ChallengeDefs.lean</code>, <code>lean/Challenge.lean</code>, <code>lean/Solution.lean</code>; <code>formalization.yaml</code>; zero <code>sorry</code>, zero <code>native_decide</code>, zero custom axioms; axioms within <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>). The 5 finite exhaustions are accompanied by self-contained positive-controlled C and CUDA verifiers (including a 6-bit Kim/Dillon (3,3,0) positive control recovering 1,150 permutations and bit-exact CPU-vs-GPU cross-checks) and SHA-256-manifested logs.</p>",
+  "creators": [
+    {
+      "name": "Shittu, Daniel Ayomide",
+      "affiliation": "Rowan University"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "APN functions",
+    "Big APN Problem",
+    "APN permutations",
+    "CCZ-equivalence",
+    "quadratic Boolean functions",
+    "vectorial Boolean functions",
+    "symmetric cryptography",
+    "Walsh-Hadamard transform",
+    "alternating bilinear forms",
+    "projective geometry",
+    "Lean 4",
+    "formal verification",
+    "certified computation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://opencryptology.org/2026/3106",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://eprint.iacr.org/2026/2800",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "version": "v1.0.0"
+}

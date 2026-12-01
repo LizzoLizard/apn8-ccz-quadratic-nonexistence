@@ -1,0 +1,27 @@
+name = "apn8_ccz_quadratic_nonexistence"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "ChallengeDefs"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "APN8Quad"
+srcDir = "src"
+roots = [
+  "Alt4PfaffianAndTransversal",
+  "ComplementaryWalshZeroFlats",
+  "OddBlockAndGL2Lines",
+  "Dim6Elimination",
+  "Dim5Alt5Rigidity",
+  "Profile552Elimination",
+  "Profile530And440Reduction",
+  "Profile440NineOrbitsAndAlt3",
+  "PG32CoveringAndShear",
+  "Branch3DecompositionAndAccounting"
+]

@@ -1,0 +1,20 @@
+=== FULL Stab_{GL_5}(V_B) (all 720 Sp_4 + 15 trans = 11,520) ORBIT DECOMPOSITION ===
+  EXACT ORBITS = 6 (sum of sizes = 830 / 830)
+    orb  0: rep sid =   0 (size  20)
+    orb  1: rep sid =   2 (size 120)
+    orb  2: rep sid =  18 (size 120)
+    orb  3: rep sid =  19 (size 120)
+    orb  4: rep sid = 122 (size 360)
+    orb  5: rep sid = 140 (size  90)
+  [DONE orb  6/ 6 | sid=140] triples=    0 4tuples=     0 lin=    0 bijs=        0 | SURVIVORS=0
+  [DONE orb  4/ 6 | sid= 19] triples=   96 4tuples=  2112 lin=  288 bijs=    79872 | SURVIVORS=0
+  [DONE orb  5/ 6 | sid=122] triples=   64 4tuples=   832 lin=  256 bijs=    71168 | SURVIVORS=0
+  [DONE orb  2/ 6 | sid=  2] triples=  480 4tuples=  2880 lin= 1056 bijs=   485376 | SURVIVORS=0
+  [DONE orb  3/ 6 | sid= 18] triples=  768 4tuples=  7680 lin= 2016 bijs=   791040 | SURVIVORS=0
+  [DONE orb  1/ 6 | sid=  0] triples= 3744 4tuples= 50112 lin=10656 bijs=  3585024 | SURVIVORS=0
+
+=== 100% EXHAUSTIVE COMPLEMENTARY-FLAT (5, 5, 2) CLOSURE SUMMARY ===
+  Orbits exhausted: 6 / 6 (weighted sum = 830 / 830 sids)
+  Rep totals:       triples=5152, 4tuples=63616, lin=14272, C2_bijs=5012480
+  Full 830 totals:  triples=259200 (exp 259200), 4tuples=2822400 (exp 2822400), C2_bijs=260075520
+  TOTAL W_1+W_2 DISJOINT SURVIVORS ACROSS ALL OF COMPLEMENTARY-FLAT (5, 5, 2) = 0

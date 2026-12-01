@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "apn8-ccz-quadratic-nonexistence"
+  description: >-
+    Lean 4 formalization of the structural, algebraic, and projective-geometric parts of a
+    computer-assisted proof that no quadratic APN function F : F_2^8 -> F_2^8 is CCZ-equivalent
+    to a permutation of F_2^8 (zero symmetry assumptions, zero nonlinearity assumptions, zero
+    sampling). Lean unconditionally proves the Alt_4 hyperbolic Pfaffian characterization,
+    the exact 5-profile complementary Walsh-zero flat classification, the dim-6/dim-5 structural
+    reductions, the Alt_4 3-branch pigeonhole in (4,4,0), the PG(3,2) and Fano PG(2,2) zero-gap
+    covering bounds, Branch 3 Case A/B bounds, and the reduction of the main theorem to 5 explicit
+    finite C/CUDA exhaustion hypotheses discharged outside Lean by verify_c/ and logs/.
+  authors: ["Daniel Ayomide Shittu"]
+  responsible_maintainers: ["Daniel Ayomide Shittu"]
+  license: "MIT"
+
+sources:
+  - title: "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
+    authors: ["Daniel Ayomide Shittu"]
+    id: "https://doi.org/10.5281/zenodo.24730440"
+    type: "original-proof"
+    location: "paper/paper.tex"
+    relationship: "formalizes"
+    note: "Same author as the formalization. Structural reductions and covering bounds are proved unconditionally in Lean 4; the 5 finite orbit exhaustions are C/CUDA and are NOT checked by Lean."
+    author_endorsement: "participated"
+  - title: "An APN permutation in dimension six"
+    authors: ["K. A. Browning", "J. F. Dillon", "M. T. McQuistan", "A. J. Wolfe"]
+    id: "Contemp. Math. 518 (2010), 33-42"
+    type: "article"
+    relationship: "background"
+    note: "6-bit CCZ-quadratic APN permutation (Kim function); reproduced as a positive control in verify_c/10_posctrl_6bit_kim.c."
+  - title: "How many quadratic APN functions are there in dimension eight?"
+    authors: ["E. Bellini"]
+    id: "OpenCryptology 2026/3106"
+    type: "article"
+    relationship: "background"
+    note: "Empirical sampling of 5,813,648 quadratic 8-bit APN classes with 0 permutations; our result eliminates all 8-bit CCZ-quadratic APN permutations unconditionally without sampling."
+
+classification:
+  arxiv: ["cs.CR", "math.CO", "cs.IT"]
+  msc2020: ["94A60", "94D10", "05B25"]
+
+status:
+  scope: >-
+    Challenge theorems 1-11 (plus all 56 exported theorems across the 10 modules in lean/src/)
+    are 100% unconditional in Lean 4.15.0 (zero Mathlib, zero sorry, zero native_decide).
+    Theorem 12 (no_8bit_ccz_quadratic_apn_permutation_explicit) reduces nonexistence of any
+    admissible 8-bit CCZ-quadratic APN permutation candidate to 5 explicit finite exhaustion
+    hypotheses discharged outside Lean by the deterministic C/CUDA verifiers in verify_c/
+    and archived logs in logs/.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "APN8QuadChallenge.alt4_pfaffian_and_max_singular_dim_le_3"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "APN8QuadChallenge.exact_5_admissible_flat_profiles"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "APN8QuadChallenge.profile_440_alt4_types_and_3_branches"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "APN8QuadChallenge.pg32_covering_and_coset_pigeonhole"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "APN8QuadChallenge.pg22_fano_max_cap_4_and_case2b"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "APN8QuadChallenge.branch3_caseA_caseB_covering_bounds"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "lean/comparator.json"
+    - declaration: "APN8QuadChallenge.no_8bit_ccz_quadratic_apn_permutation_explicit"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "lean/comparator.json"
+      literature_dependencies:
+        - statement: "noDim6 (all 8 6D constant-rank-4 subspaces of Alt_6(F_2) x 2^30 L-cosets = 0 survivors)"
+          source: "verify_c/01_dim6_classify_alt6.c, 02_dim6_exhaust_non_alt3.c, 03_dim6_exhaust_alt3.c; not checked by Lean"
+        - statement: "noProfile552 (all 6 Stab(V_B) orbits, 830 subspaces, 260,075,520 C_2 bijections = 0 survivors)"
+          source: "verify_c/04_profile_552_exhaust.c, logs/04_profile_552_exhaust.log; not checked by Lean"
+        - statement: "noProfile530 (all 6 Stab(V_B) orbits x 13 valid bijections, 1,413,120 Q x 2^30 P = 0 survivors)"
+          source: "verify_c/05a/05b/05c_profile_530_*.c, logs/05*.log; not checked by Lean"
+        - statement: "noProfile440Branch12 (all 9 Case I ORB9 orbits incl. 362,142 Sig #2 orbits + all 10,613 Branch 2 orbits = 0 survivors)"
+          source: "verify_c/06_profile_440_branch12_cpu.c, 07_profile_440_branch1_cuda.cu, logs/branch1_sig2_l4_COMPLETE.log; not checked by Lean"
+        - statement: "noProfile440Branch3 (all 10,613 Alt3[0..3] Aut-orbits, 526,132,988 3D triples, ovf=0 = 0 survivors)"
+          source: "verify_c/08_profile_440_branch3_cpu.c, 09_profile_440_branch3_cuda.cu, logs/branch3_a100_COMPLETE.log; not checked by Lean"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini Neon (Google)"]
+      framework: "Antigravity"
+  notes: >-
+    AI assistants assisted with algebraic structure exploration, C/CUDA verifier engineering,
+    Lean 4 formalization, and manuscript drafting. All Lean proofs are independently verified
+    by the Lean 4.15.0 kernel via lean/check_comparator.sh, and all C/CUDA exhaustions include
+    positive controls (6-bit Kim/Dillon permutation recovery and CPU-vs-GPU bit-exact cross-checks).
+
+fidelity:
+  divergences: >-
+    The paper's unconditional main theorem is not a hypothesis-free Lean theorem. Lean's
+    Theorem 12 (no_8bit_ccz_quadratic_apn_permutation_explicit) takes 5 explicit finite
+    exhaustion hypotheses (noDim6, noProfile552, noProfile530, noProfile440Branch12,
+    noProfile440Branch3) on an admissible CCZ-quadratic candidate record. The link from a
+    concrete CCZ-equivalent permutation P : F_2^8 -> F_2^8 to its complementary Walsh-zero
+    flat profile and the 5 finite orbit exhaustions are established in paper/paper.tex and
+    verify_c/ rather than inside Lean.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No independent peer review recorded here."
+
+alignment:
+  namespace: "APN8QuadChallenge"
+  statements:
+    - source: "Alt_4(F_2) Pfaffian singularity and max singular subspace dim <= 3"
+      lean: "alt4_pfaffian_and_max_singular_dim_le_3"
+      module: "Solution"
+      status: "proved"
+    - source: "Universal d_cap != 1 exclusion and exact 5 admissible flat profiles"
+      lean: "exact_5_admissible_flat_profiles"
+      module: "Solution"
+      status: "proved"
+    - source: "dim(W_1) = 6 constant-rank-4, pigeonhole, and Chevalley-Warning parity"
+      lean: "dim6_rkA1_eq_4_pigeonhole_and_chevalley"
+      module: "Solution"
+      status: "proved"
+    - source: "dim(W_1) = 5 trivial ker(A_1) and Case A algebraic elimination"
+      lean: "dim5_kerA1_trivial_and_caseA_elim"
+      module: "Solution"
+      status: "proved"
+    - source: "Profile (5,5,2) 6-orbit 830-subspace partition and bijection accounting"
+      lean: "profile_552_orbit_and_bijection_accounting"
+      module: "Solution"
+      status: "proved"
+    - source: "Profile (4,4,0) Alt_4 pigeonhole and reduction to 3 symmetry branches"
+      lean: "profile_440_alt4_types_and_3_branches"
+      module: "Solution"
+      status: "proved"
+    - source: "PG(3,2) 7-of-15 hyperplane averaging (>= 80) and 4D coset pigeonhole"
+      lean: "pg32_covering_and_coset_pigeonhole"
+      module: "Solution"
+      status: "proved"
+    - source: "Fano plane PG(2,2) max cap = 4 and Case 2b arithmetic closure"
+      lean: "pg22_fano_max_cap_4_and_case2b"
+      module: "Solution"
+      status: "proved"
+    - source: "Alt_4(F_2) exact rank partition (1/35/28) and uniform 7-per-r_0 incidence"
+      lean: "alt4_rank_partition_and_r0_incidence"
+      module: "Solution"
+      status: "proved"
+    - source: "Branch 3 (Alt_3, Alt_3) Case A (>= 82, p_net) and Case B (>= 80) bounds"
+      lean: "branch3_caseA_caseB_covering_bounds"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact arithmetic accounting of Branch 1 Sig #2 and Branch 3 GPU runs"
+      lean: "gpu_exhaustion_orbit_and_triple_accounting"
+      module: "Solution"
+      status: "proved"
+    - source: "Main theorem: no 8-bit CCZ-quadratic APN permutation (conditional on 5 finite exhaustions)"
+      lean: "no_8bit_ccz_quadratic_apn_permutation_explicit"
+      module: "Solution"
+      status: "in-progress"
+      note: "Proved in Lean under 5 explicit finite C/CUDA exhaustion hypotheses; see fidelity."

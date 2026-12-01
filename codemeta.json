@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions",
+  "description": "Preprint, standalone zero-Mathlib Lean 4.15.0 formalization (Comparator-checked), and deterministic C/CUDA verification suite proving unconditionally that no quadratic APN function F : F_2^8 -> F_2^8 is CCZ-equivalent to a permutation of F_2^8.",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ayomide",
+      "familyName": "Shittu",
+      "email": "ologicstudy@gmail.com",
+      "affiliation": {"@type": "Organization", "name": "Rowan University"}
+    }
+  ],
+  "license": "https://spdx.org/licenses/MIT",
+  "identifier": "https://doi.org/10.5281/zenodo.24730440",
+  "codeRepository": "https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence",
+  "url": "https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/",
+  "version": "v1.0.0",
+  "dateCreated": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "datePublished": "2026-12-01",
+  "programmingLanguage": [
+    {"@type": "ComputerLanguage", "name": "Lean", "version": "4.15.0", "url": "https://lean-lang.org"},
+    {"@type": "ComputerLanguage", "name": "C"},
+    {"@type": "ComputerLanguage", "name": "CUDA"}
+  ],
+  "softwareRequirements": ["Lean 4.15.0", "C compiler (gcc/clang with pthreads)", "Optional: nvcc for GPU replays"],
+  "keywords": [
+    "APN functions",
+    "Big APN Problem",
+    "APN permutations",
+    "CCZ-equivalence",
+    "quadratic Boolean functions",
+    "symmetric cryptography",
+    "Lean 4",
+    "formal verification"
+  ],
+  "developmentStatus": "active",
+  "isAccessibleForFree": true
+}

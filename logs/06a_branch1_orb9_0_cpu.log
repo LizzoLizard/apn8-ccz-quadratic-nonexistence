@@ -1,0 +1,8 @@
+TURBO_V3 ORB9[0]: |Aut|=24 | valid P1=61152 | EXACT Aut-orbits=2548 | 8 threads...
+  [progress] 500 / 2548 (19.6%) in 58.4s (8.6/s)
+  [progress] 1000 / 2548 (39.2%) in 111.5s (9.0/s)
+  [progress] 1500 / 2548 (58.9%) in 168.7s (8.9/s)
+  [progress] 2000 / 2548 (78.5%) in 222.6s (9.0/s)
+  [progress] 2500 / 2548 (98.1%) in 275.7s (9.1/s)
+  [progress] 2548 / 2548 (100.0%) in 280.6s (9.1/s)
+==> DONE ORB9[0] in 280.59s (9.1/s): EXHAUSTED 2548/2548 | 3D_ge80=229823(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!

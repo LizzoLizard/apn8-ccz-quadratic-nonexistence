@@ -1,0 +1,28 @@
+=== CHECK 1: ALL 24 BIJECTIONS v : W_2\{0} -> U_2\{0} (R_w = 0) ===
+  perm  0: v=(3->3,5->5,6->6,7->7) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm  1: v=(3->3,5->5,6->7,7->6) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm  2: v=(3->3,5->6,6->5,7->7) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm  3: v=(3->3,5->6,6->7,7->5) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm  4: v=(3->3,5->7,6->5,7->6) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm  5: v=(3->3,5->7,6->6,7->5) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm  6: v=(3->5,5->3,6->6,7->7) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm  7: v=(3->5,5->3,6->7,7->6) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm  8: v=(3->5,5->6,6->3,7->7) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm  9: v=(3->5,5->6,6->7,7->3) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 10: v=(3->5,5->7,6->3,7->6) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 11: v=(3->5,5->7,6->6,7->3) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm 12: v=(3->6,5->3,6->5,7->7) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm 13: v=(3->6,5->3,6->7,7->5) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 14: v=(3->6,5->5,6->3,7->7) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 15: v=(3->6,5->5,6->7,7->3) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm 16: v=(3->6,5->7,6->3,7->5) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm 17: v=(3->6,5->7,6->5,7->3) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 18: v=(3->7,5->3,6->5,7->6) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 19: v=(3->7,5->3,6->6,7->5) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm 20: v=(3->7,5->5,6->3,7->6) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+  perm 21: v=(3->7,5->5,6->6,7->3) | eq_rk=3 (dim=3/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 22: v=(3->7,5->6,6->3,7->5) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 0 <-- VALID!!
+  perm 23: v=(3->7,5->6,6->5,7->3) | eq_rk=4 (dim=2/coord) | FORCED extra ker in U_2 = 6 (KILLED!)
+
+=== CHECK 2: sid=140 (6th & LAST Stab(V_B) orbit) ALL 32,768 alt Q's ===
+  sid=140: n5,n6,n7>0: 16384 | Q's WITH TRIPLE = 0

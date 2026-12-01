@@ -1,0 +1,7 @@
+.build/
+lean/.build_olean/
+lean/.lake/
+*.aux
+*.log
+!logs/*.log
+.DS_Store

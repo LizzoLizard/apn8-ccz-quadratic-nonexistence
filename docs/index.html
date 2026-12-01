@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions | Lean 4</title>
+<meta name="description" content="No quadratic APN function F : F_2^8 -> F_2^8 is CCZ-equivalent to a permutation of F_2^8. Zero symmetry assumptions, zero nonlinearity assumptions, zero sampling. Lean 4.15.0 Comparator-verified structural proof with positive-controlled C/CUDA exhaustions. By Daniel Ayomide Shittu.">
+<link rel="canonical" href="https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions">
+<meta property="og:description" content="Unconditional proof that no quadratic 8-bit APN function is CCZ-equivalent to a permutation. Standalone zero-Mathlib Lean 4.15.0 formalization + C/CUDA verifiers.">
+<meta property="og:url" content="https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions">
+<meta name="citation_author" content="Shittu, Daniel Ayomide">
+<meta name="citation_author_institution" content="Rowan University">
+<meta name="citation_publication_date" content="2026/12/01">
+<meta name="citation_doi" content="10.5281/zenodo.24730440">
+<meta name="citation_pdf_url" content="https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/paper.pdf">
+<meta name="citation_keywords" content="APN functions; Big APN Problem; APN permutations; CCZ-equivalence; quadratic Boolean functions; symmetric cryptography; alternating bilinear forms; projective geometry; Lean 4; formal verification">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions",
+ "author":{"@type":"Person","name":"Daniel Ayomide Shittu","affiliation":{"@type":"Organization","name":"Rowan University"}},
+ "datePublished":"2026-12-01",
+ "identifier":"https://doi.org/10.5281/zenodo.24730440",
+ "url":"https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/",
+ "sameAs":["https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence","https://doi.org/10.5281/zenodo.24730440"],
+ "license":"https://opensource.org/licenses/MIT",
+ "description":"Unconditional proof (zero symmetry assumptions, zero nonlinearity assumptions, zero sampling) that no quadratic APN function F : F_2^8 -> F_2^8 is CCZ-equivalent to a permutation of F_2^8."}
+</script>
+<style>
+:root{--ink:#172b3a;--muted:#526372;--line:#dce4e9;--accent:#135e75;--card:#fff;--bg:#f5f8fa;--onaccent:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e3ebf0;--muted:#9fb0bc;--line:#2a3a46;--accent:#6cc3dc;--card:#16222b;--bg:#0f181f;--onaccent:#0f181f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:56px 16px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.65rem,4.4vw,2.45rem);line-height:1.18;letter-spacing:-.03em;margin:10px 0 16px}
+h2{font-size:1.3rem;line-height:1.3;margin:34px 0 10px}
+p{margin:10px 0 14px}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.byline,.small{color:var(--muted)}.small{font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{border:1px solid var(--accent);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:600}
+.links a:first-child{background:var(--accent);color:var(--onaccent)}
+.claim{background:var(--card);border-left:4px solid var(--accent);padding:16px 20px;margin:22px 0}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.1rem,3.3vw,1.38rem);font-weight:bold;margin:6px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}td.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:500px){main{padding:32px 16px}.links a{flex:1 1 100%;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Symmetric Cryptography · Big APN Problem · Lean 4 · 2026</div>
+  <h1>Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions</h1>
+  <p class="byline"><strong>Daniel Ayomide Shittu</strong> · Rowan University · Preprint, December 1, 2026 · DOI: <a href="https://doi.org/10.5281/zenodo.24730440">10.5281/zenodo.24730440</a></p>
+  <nav class="links" aria-label="Paper, archive, and code">
+    <a href="paper.pdf">Read the paper (PDF)</a>
+    <a href="https://doi.org/10.5281/zenodo.24730440">Zenodo Archive (DOI)</a>
+    <a href="https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence">Lean Proof &amp; Code on GitHub</a>
+  </nav>
+</header>
+
+<section>
+  <h2>The Main Theorem</h2>
+  <div class="claim">
+    <p class="small">With zero symmetry assumptions, zero nonlinearity assumptions, and zero random sampling:</p>
+    <div class="math">No quadratic APN function F : F<sub>2</sub><sup>8</sup> → F<sub>2</sub><sup>8</sup> is CCZ-equivalent to a permutation of F<sub>2</sub><sup>8</sup>.</div>
+  </div>
+  <p>Browning, Dillon, McQuistan, and Wolfe (2010) constructed an APN permutation in dimension 6 CCZ-equivalent to the quadratic Kim function, igniting the <em>Big APN Problem</em> in dimension 8. Large-scale empirical catalogues—most recently Bellini's November 2026 survey of 5,813,648 inequivalent quadratic 8-bit APN classes from 104.2 million random samples—found zero permutations. This work settles the entire quadratic CCZ-equivalence class unconditionally.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Profile / Branch</th><th>Orbits Exhausted</th><th>Search Space / Triples</th><th>Survivors</th><th>Verification</th></tr></thead>
+    <tbody>
+      <tr><td><code>(6,2,0), (6,4,2)</code></td><td>8 / 8 6D Alt<sub>6</sub> subspaces</td><td class="num">8 × 2<sup>30</sup> L-cosets</td><td class="num">0</td><td>Lean <code>Dim6Elimination</code> + C</td></tr>
+      <tr><td><code>(5,5,2)</code></td><td>6 / 6 Stab(V<sub>B</sub>) (830 subs.)</td><td class="num">260,075,520 C<sub>2</sub> bij.</td><td class="num">0</td><td>Lean <code>Dim5</code>/<code>552</code> + C</td></tr>
+      <tr><td><code>(5,3,0)</code></td><td>6 / 6 orbits × 13 bij.</td><td class="num">1,413,120 Q × 2<sup>30</sup> P</td><td class="num">0</td><td>Lean <code>530</code> + C</td></tr>
+      <tr><td><code>(4,4,0)</code> Branch 1 <code>(0,0)</code> Sig #2</td><td class="num">362,142 ORB9[4..7] orbs</td><td class="num">36,172,481 3D hits</td><td class="num">0</td><td>Lean <code>08</code>–<code>09</code> + CUDA (L4)</td></tr>
+      <tr><td><code>(4,4,0)</code> Branch 1 <code>(0,0)</code> Sig #0,1,3</td><td>All ORB9[0..3,8] orbs</td><td>Full 3D → 4D exact</td><td class="num">0</td><td>Lean <code>08</code>–<code>09</code> + C (CPU)</td></tr>
+      <tr><td><code>(4,4,0)</code> Branch 2 <code>(Alt<sub>3</sub>, 0)</code></td><td class="num">10,613 Alt3[0..3] orbs</td><td>Full 3D → 4D exact</td><td class="num">0</td><td>Lean <code>08</code>–<code>09</code> + C (CPU)</td></tr>
+      <tr><td><code>(4,4,0)</code> Branch 3 <code>(Alt<sub>3</sub>, Alt<sub>3</sub>)</code></td><td class="num">10,613 Alt3[0..3] orbs</td><td class="num">526,132,988 3D hits</td><td class="num">0</td><td>Lean <code>10</code> + CUDA (A100)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Formal Verification &amp; Reproducibility</h2>
+  <p>All 56 core structural theorems, alternating-matrix classifications, <code>PG(3,2)</code> hyperplane averaging bounds, Fano <code>PG(2,2)</code> max-cap coverings, Branch 3 Case A/B bounds, and exact arithmetic accounting identities are formalized in 10 standalone zero-Mathlib Lean 4.15.0 modules (<code>lean/src/</code>) and bridged to a 12-theorem Comparator specification (<code>lean/ChallengeDefs.lean</code>, <code>lean/Challenge.lean</code>, <code>lean/Solution.lean</code>; <code>formalization.yaml</code>):</p>
+<pre><code>theorem no_8bit_ccz_quadratic_apn_permutation_explicit
+    (C : CCZQuadAPN8Candidate)
+    (hExhaust : FiniteExhaustionHypotheses C) : False</code></pre>
+  <p>Zero Mathlib, zero <code>sorry</code>, zero <code>native_decide</code>, zero <code>set_option</code>, zero custom axioms; all axioms lie within <code>propext</code>, <code>Quot.sound</code>, and <code>Classical.choice</code>. GitHub Actions validates <code>formalization.yaml</code>, runs <code>lean/check_comparator.sh</code>, compiles and runs the fast deterministic C verifiers plus the 6-bit Kim/Dillon positive control (recovering 1,150 full 6-bit APN permutations), and verifies all <code>SHA256SUMS.txt</code> digests on every push.</p>
+</section>
+
+<section>
+  <h2>Cite</h2>
+<pre><code>@misc{shittu2026apn8quad,
+  author = {Shittu, Daniel Ayomide},
+  title  = {Unconditional Nonexistence of 8-Bit {APN} Permutations {CCZ}-Equivalent to Quadratic Functions},
+  year   = {2026},
+  month  = dec,
+  doi    = {10.5281/zenodo.24730440},
+  howpublished = {\url{https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence}},
+  note   = {Preprint. Paper, Lean 4.15.0 formalization, and C/CUDA verification suite}
+}</code></pre>
+</section>
+
+<footer class="small">
+  <p>Gemini Neon (Google Antigravity) assisted with algebraic structure exploration, C/CUDA verifier engineering, Lean 4.15.0 formalization, and manuscript preparation. All formal proofs are independently checked by the Lean 4.15.0 kernel and all exhaustions include positive controls.</p>
+  <p>License: MIT.</p>
+</footer>
+</main>
+</body>
+</html>

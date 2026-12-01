@@ -1,0 +1,15 @@
+Running Branch 0 / 3D-Orbit 0 (<M0, R0, 0x0048>) (dim 3, 56 canonical coset cands)...
+Running Branch 0 / 3D-Orbit 1 (<M0, R0, 0x0410>) (dim 3, 56 canonical coset cands)...
+  [POSITIVE CONTROL: Alt_3(F_4)-type (21 kernels x 3) FOUND in Branch 0!] basis=[0x0201,0x0025,0x0410,0x0818,0x1100,0x2180]
+  [NON-ALT3 6D FOUND in Branch 0!] nk=61, mult_hist=(1:60, 2:0, 3:1, 4:0) | basis=[0x0201,0x0025,0x0410,0x0819,0x1101,0x21c4]
+  [NON-ALT3 6D FOUND in Branch 0!] nk=61, mult_hist=(1:60, 2:0, 3:1, 4:0) | basis=[0x0201,0x0025,0x0410,0x081b,0x1100,0x21c1]
+  [NON-ALT3 6D FOUND in Branch 0!] nk=61, mult_hist=(1:60, 2:0, 3:1, 4:0) | basis=[0x0201,0x0025,0x0410,0x081c,0x1145,0x21c1]
+  [NON-ALT3 6D FOUND in Branch 0!] nk=61, mult_hist=(1:60, 2:0, 3:1, 4:0) | basis=[0x0201,0x0025,0x0410,0x081d,0x1144,0x2185]
+  [NON-ALT3 6D FOUND in Branch 0!] nk=61, mult_hist=(1:60, 2:0, 3:1, 4:0) | basis=[0x0201,0x0025,0x0410,0x081e,0x1144,0x21c4]
+  [NON-ALT3 6D FOUND in Branch 0!] nk=61, mult_hist=(1:60, 2:0, 3:1, 4:0) | basis=[0x0201,0x0025,0x0410,0x081f,0x1145,0x2180]
+Running Branch 1 (<M0, R1>, NO same-kernel pairs) (dim 2, 788 canonical coset cands)...
+
+=== 100% ZERO-SAMPLING CLASSIFICATION OF ALL 6D CONSTANT-RANK-4 SUBSPACES OF Alt_6(F_2) ===
+  Branch 0 (with same-kernel pair) 6D subspaces found:    8
+  Branch 1 (all 63 kernels distinct) 6D subspaces found:  0
+  TOTAL NON-Alt_3(F_4) (mult_hist != {3: 21}) found:      6

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the following metadata."
+title: "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
+authors:
+  - family-names: "Shittu"
+    given-names: "Daniel Ayomide"
+    affiliation: "Rowan University"
+    email: "ologicstudy@gmail.com"
+type: software
+date-released: 2026-12-01
+version: "v1.0.0"
+doi: "10.5281/zenodo.24730440"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24730440"
+    description: "Zenodo archive of v1.0.0"
+license: MIT
+keywords:
+  - APN functions
+  - Big APN Problem
+  - APN permutations
+  - CCZ-equivalence
+  - Quadratic Boolean functions
+  - Symmetric cryptography
+  - Alternating bilinear forms
+  - Projective geometry
+  - Lean 4
+  - Formal verification
+repository-code: "https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence"
+url: "https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/"
+abstract: >-
+  Unconditional proof (zero symmetry assumptions, zero nonlinearity assumptions, zero random
+  sampling) that no quadratic APN function F : F_2^8 -> F_2^8 is CCZ-equivalent to a permutation
+  of F_2^8. Structural reductions and projective covering bounds are formally verified in
+  standalone zero-Mathlib Lean 4.15.0 (Comparator-checked), and the five finite orbit exhaustions
+  are discharged by positive-controlled C and CUDA verifiers with SHA-256-archived logs.
+preferred-citation:
+  type: article
+  title: "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
+  authors:
+    - family-names: "Shittu"
+      given-names: "Daniel Ayomide"
+      affiliation: "Rowan University"
+  year: 2026
+  doi: "10.5281/zenodo.24730440"
+  notes: "Preprint"

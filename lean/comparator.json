@@ -1,0 +1,23 @@
+{
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "APN8QuadChallenge.alt4_pfaffian_and_max_singular_dim_le_3",
+        "APN8QuadChallenge.exact_5_admissible_flat_profiles",
+        "APN8QuadChallenge.dim6_rkA1_eq_4_pigeonhole_and_chevalley",
+        "APN8QuadChallenge.dim5_kerA1_trivial_and_caseA_elim",
+        "APN8QuadChallenge.profile_552_orbit_and_bijection_accounting",
+        "APN8QuadChallenge.profile_440_alt4_types_and_3_branches",
+        "APN8QuadChallenge.pg32_covering_and_coset_pigeonhole",
+        "APN8QuadChallenge.pg22_fano_max_cap_4_and_case2b",
+        "APN8QuadChallenge.alt4_rank_partition_and_r0_incidence",
+        "APN8QuadChallenge.branch3_caseA_caseB_covering_bounds",
+        "APN8QuadChallenge.gpu_exhaustion_orbit_and_triple_accounting",
+        "APN8QuadChallenge.no_8bit_ccz_quadratic_apn_permutation_explicit"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}
