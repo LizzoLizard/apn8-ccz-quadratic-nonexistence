@@ -5,3 +5,4 @@ lean/.lake/
 *.log
 !logs/*.log
 .DS_Store
+private/

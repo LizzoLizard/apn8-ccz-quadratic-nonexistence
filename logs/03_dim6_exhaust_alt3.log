@@ -1,0 +1,24 @@
+
+=== Subspace #0: TOTAL injective-on-Z^c matrices = 268129 / 1,073,741,824 ===
+  |Z| =  3: 11088
+  |Z| =  9: 60480
+  |Z| = 15: 110880
+  |Z| = 21: 60480
+  |Z| = 27: 24570
+  |Z| = 39: 630
+  |Z| = 63: 1
+  --> Exhausted ALL non-monochromatic triples: total=0, legal (|Z_i|<=31)=0 | |Z|=0 count=0
+
+=== Subspace #1: TOTAL injective-on-Z^c matrices = 268129 / 1,073,741,824 ===
+  |Z| =  3: 11088
+  |Z| =  9: 60480
+  |Z| = 15: 110880
+  |Z| = 21: 60480
+  |Z| = 27: 24570
+  |Z| = 39: 630
+  |Z| = 63: 1
+  --> Exhausted ALL non-monochromatic triples: total=0, legal (|Z_i|<=31)=0 | |Z|=0 count=0
+
+real	2m36.521s
+user	2m44.362s
+sys	0m0.018s

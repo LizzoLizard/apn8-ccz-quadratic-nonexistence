@@ -9,7 +9,7 @@ This repository contains the complete formalization (`formalization.yaml` + `lea
 
 > **Main Theorem.** *No quadratic APN function $F : \mathbb{F}_2^8 \to \mathbb{F}_2^8$ is CCZ-equivalent to a permutation of $\mathbb{F}_2^8$.*
 
-The proof requires **zero symmetry assumptions**, **zero nonlinearity assumptions**, and **zero random sampling**. It reduces the existence of an 8-bit CCZ-quadratic APN permutation to complementary $8$-dimensional Walsh-zero subspaces $Z_1 \oplus Z_2 = \mathbb{F}_2^{16}$, classifies every surviving projection profile $(d_1, d_2, d_\cap) = (\dim W_1, \dim W_2, \dim(W_1 \cap W_2))$, formalizes all structural reductions and projective covering bounds in standalone zero-Mathlib Lean 4.15.0, and exhausts every surviving finite branch with positive-controlled C and CUDA verifiers.
+The proof requires **zero symmetry assumptions**, **zero nonlinearity assumptions**, and **zero random sampling**. It reduces the existence of an 8-bit CCZ-quadratic APN permutation to complementary $8$-dimensional Walsh-zero subspaces $Z_1 \oplus Z_2 = \mathbb{F}_2^{16}$, classifies every surviving projection profile $(d_1, d_2, d_\cap) = (\dim W_1, \dim W_2, \dim(W_1 \cap W_2))$, kernel-checks every finite combinatorial fact and projective covering bound the reductions use in standalone zero-Mathlib Lean 4.15.0, and exhausts every surviving finite branch with positive-controlled C and CUDA verifiers.
 
 ## Directory Layout
 
