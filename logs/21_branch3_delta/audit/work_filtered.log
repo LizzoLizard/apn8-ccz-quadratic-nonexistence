@@ -1,0 +1,7 @@
+[08z] A4W1=2 A4W2=1 delta=1
+ALT3_ALT3_M5_V3 ci=1: |Aut|=8 | valid P1=229160 | EXACT Aut-orbits=28645 | orbs[0]=0x201484 | [0..2) x r0=[1..15] on 2 threads...
+POOL P=241484 H12=58100 caseB_pair_checks=614954063
+POOL P=201484 H12=59286 caseB_pair_checks=634752964
+  [M5_V3] 2 / 2 (100.0%) in 3.2s (0.63 orb/s) | 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+[08z] rank-4 W2 pool entries: 2688
+==> M5_V3 DONE ci=1 [0..2) r0=[1..15] in 3.15s (0.63 orb/s): 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!

@@ -33,6 +33,7 @@ $CC -O3 "$ROOT/verify_c/15_profile440_branch_split.c" -o "$BUILD_DIR/15"
 $CC -O3 "$ROOT/verify_c/17_branch1_caseI_orbit_classification.c" -o "$BUILD_DIR/17"
 $CC -O3 "$ROOT/verify_c/18_dim5_VB_stabilizer.c" -o "$BUILD_DIR/18"
 $CC -O3 -pthread "$ROOT/verify_c/19_symmetry_audit_06v2.c" -o "$BUILD_DIR/19"
+$CC -O3 -pthread "$ROOT/verify_c/21_profile_440_branch3_delta_cpu.c" -I"$ROOT/verify_c" -o "$BUILD_DIR/21"
 echo "  All C verifiers compiled cleanly."
 
 echo ""
@@ -58,6 +59,10 @@ echo "--- Independent re-derivations: Case A nullity, Stab(V_B), branch split, 1
 echo "--- Symmetry audit of the Aut-orbit reduction (ORB9[0], Alt3[0]) ---"
 "$BUILD_DIR/19" orb9 0 1 | grep AUDIT
 "$BUILD_DIR/19" alt3 0 1 | grep AUDIT
+echo "--- Branch 3 remaining sub-case: coverage of the 283 shard logs, class-0 work census, derivative-test oracle on 3 orbits ---"
+python3 -I "$ROOT/verify_c/21_branch3_coverage_check.py" "$ROOT"/logs/21_branch3_delta/pilot/*.log "$ROOT"/logs/21_branch3_delta/production/*.log
+BRANCH3_LIST=1 BRANCH3_DELTA=1 "$BUILD_DIR/21" 0 1 | grep WORK
+ORACLE=1 BRANCH3_DELTA=1 "$BUILD_DIR/21" 0 1 0 3 | grep -E "ORACLE|MISMATCH"
 echo "--- Profile (5,5,2): All 6 Stab(V_B) orbits (830 subspaces, 260,075,520 C_2 bijections) ---"
 "$BUILD_DIR/04_profile_552_exhaust" | tail -n 6
 
@@ -69,6 +74,7 @@ if [ "${FULL_REPLAY:-0}" = "1" ]; then
   for i in 0 1 2 3; do "$BUILD_DIR/06_profile_440_branch12_cpu" alt3 "$i" "$NTHR" | grep "DONE"; done
   "$BUILD_DIR/06v2" orb9 9 "$NTHR" | grep "DONE"
   for i in 0 1 2 3; do "$BUILD_DIR/12" alt3 "$i" "$NTHR" | grep "DONE"; done
+  BRANCH3_DELTA=1 "$BUILD_DIR/21" 0 "$NTHR" 24 240 | grep "DONE"   # compare logs/21_branch3_delta/production/cpu-delta-ci0-24-264.log
 fi
 
 echo ""

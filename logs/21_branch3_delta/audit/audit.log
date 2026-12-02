@@ -1,0 +1,6 @@
+[08z] A4W1=2 A4W2=1 delta=1
+ALT3_ALT3_M5_V3 ci=0: |Aut|=24 | valid P1=40008 | EXACT Aut-orbits=1667 | orbs[0]=0x4cf50c | [19..20) x r0=[1..15] on 1 threads...
+AUDIT compared=2359296 accepted=79785 rejected=2279511
+  [M5_V3] 1 / 1 (100.0%) in 0.2s (6.65 orb/s) | 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+[08z] rank-4 W2 pool entries: 0
+==> M5_V3 DONE ci=0 [19..20) r0=[1..15] in 0.15s (6.64 orb/s): 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!

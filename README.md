@@ -11,7 +11,7 @@ This repository contains the complete formalization (`formalization.yaml` + `lea
 
 The proof requires **zero symmetry assumptions**, **zero nonlinearity assumptions**, and **zero random sampling**. It reduces the existence of an 8-bit CCZ-quadratic APN permutation to complementary $8$-dimensional Walsh-zero subspaces $Z_1 \oplus Z_2 = \mathbb{F}_2^{16}$, classifies every surviving projection profile $(d_1, d_2, d_\cap) = (\dim W_1, \dim W_2, \dim(W_1 \cap W_2))$, kernel-checks the core finite lemmas and projective covering bounds the reductions use in standalone zero-Mathlib Lean 4.15.0 (subspace classifications and orbit counts are certified by the C verifiers and independently re-derived), and exhausts the surviving finite branches with positive-controlled C and CUDA verifiers.
 
-> **Status (2026-12-02).** One finite sub-case is still open: in branch $(\mathrm{Alt}_3,\mathrm{Alt}_3)$ the archived run admits only rank-6 components on $W_1$ and $W_2$; configurations with a rank-4 component there have not yet been exhausted (paper, Remark 5.2). The analogous Branch 2 sub-case is closed (`verify_c/12`). Until the Branch 3 sub-case is closed, the main theorem is conditional on it.
+> **Status (2026-12-02).** The last finite sub-case is closed. In branch $(\mathrm{Alt}_3,\mathrm{Alt}_3)$ the archived run admitted only rank-6 components and imposed a Pass-1 condition that is forced only at the radical $r_0$. The remaining 63,577 automorphism orbits were exhausted with zero 4D survivors (`verify_c/21`, `logs/21_branch3_delta/`; paper, Remark 5.2), with an independent brute-force cross-check of the new derivative test and exact re-runs of 8 shards. The analogous Branch 2 sub-case is closed (`verify_c/12`).
 
 ## Directory Layout
 

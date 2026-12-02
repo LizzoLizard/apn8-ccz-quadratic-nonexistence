@@ -1,0 +1,6 @@
+ci=0 shards=12 covered_to=1667/1667 gaps=[] overlap=0 3D_B=100(max 84) 3D_A=6(max 84)
+ci=1 shards=123 covered_to=28645/28645 gaps=[] overlap=0 3D_B=1307(max 84) 3D_A=76(max 84)
+ci=2 shards=62 covered_to=13698/13698 gaps=[] overlap=0 3D_B=926(max 84) 3D_A=42(max 86)
+ci=3 shards=86 covered_to=19567/19567 gaps=[] overlap=0 3D_B=1009(max 84) 3D_A=76(max 86)
+headers: {'[08z] A4W1=2 A4W2=1 delta=1'}
+problems: 0

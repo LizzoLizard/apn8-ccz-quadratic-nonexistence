@@ -1,0 +1,3 @@
+[08z] A4W1=2 A4W2=1 delta=1
+ALT3_ALT3_M5_V3 ci=3: |Aut|=24 | valid P1=469224 | EXACT Aut-orbits=19567 | orbs[0]=0x1c2404 | [0..19567) x r0=[1..15] on 1 threads...
+WORK ci=3 [0..19567) orbits=19567 r0pairs=131864 empty=16

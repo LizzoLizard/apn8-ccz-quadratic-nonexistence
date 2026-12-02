@@ -1,0 +1,12 @@
+[08z] A4W1=2 A4W2=1 delta=1
+ALT3_ALT3_M5_V3 ci=3: |Aut|=24 | valid P1=469224 | EXACT Aut-orbits=19567 | orbs[0]=0x1c2404 | [9624..9700) x r0=[1..15] on 8 threads...
+  [M5_V3] 10 / 76 (13.2%) in 4.2s (2.36 orb/s) | 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 20 / 76 (26.3%) in 7.7s (2.61 orb/s) | 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 30 / 76 (39.5%) in 11.2s (2.68 orb/s) | 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 40 / 76 (52.6%) in 14.0s (2.86 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 50 / 76 (65.8%) in 17.1s (2.92 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 60 / 76 (78.9%) in 21.1s (2.85 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 70 / 76 (92.1%) in 23.7s (2.95 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 76 / 76 (100.0%) in 24.8s (3.06 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+[08z] rank-4 W2 pool entries: 51934
+==> M5_V3 DONE ci=3 [9624..9700) r0=[1..15] in 24.84s (3.06 orb/s): 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!

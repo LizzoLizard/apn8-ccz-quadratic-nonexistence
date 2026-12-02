@@ -1,0 +1,7 @@
+[08z] A4W1=2 A4W2=1 delta=1
+ALT3_ALT3_M5_V3 ci=1: |Aut|=8 | valid P1=229160 | EXACT Aut-orbits=28645 | orbs[0]=0x201484 | [14000..14024) x r0=[1..15] on 8 threads...
+  [M5_V3] 10 / 24 (41.7%) in 3.0s (3.38 orb/s) | 3D_B=0(max=0) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 20 / 24 (83.3%) in 4.8s (4.14 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+  [M5_V3] 24 / 24 (100.0%) in 5.3s (4.50 orb/s) | 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_170=0+0
+[08z] rank-4 W2 pool entries: 12012
+==> M5_V3 DONE ci=1 [14000..14024) r0=[1..15] in 5.33s (4.50 orb/s): 3D_B=4(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!

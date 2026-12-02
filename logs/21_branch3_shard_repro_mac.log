@@ -1,0 +1,17 @@
+==> M5_V3 DONE ci=0 [24..264) r0=[1..15] in 234.65s (1.02 orb/s): 3D_B=20(max=84) 3D_A=4(max=84) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=0 [24..264) r0=[1..15] in 574.57s (0.42 orb/s): 3D_B=20(max=84) 3D_A=4(max=84) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=0 [504..744) r0=[1..15] in 152.35s (1.58 orb/s): 3D_B=18(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=0 [504..744) r0=[1..15] in 84.79s (2.83 orb/s): 3D_B=18(max=80) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=1 [28264..28504) r0=[1..15] in 151.04s (1.59 orb/s): 3D_B=48(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=1 [28264..28504) r0=[1..15] in 78.64s (3.05 orb/s): 3D_B=48(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=1 [12820..13060) r0=[1..15] in 108.12s (2.22 orb/s): 3D_B=46(max=82) 3D_A=4(max=82) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=1 [12820..13060) r0=[1..15] in 79.05s (3.04 orb/s): 3D_B=46(max=82) 3D_A=4(max=82) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=2 [4104..4344) r0=[1..15] in 94.66s (2.54 orb/s): 3D_B=40(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=2 [4104..4344) r0=[1..15] in 121.65s (1.97 orb/s): 3D_B=40(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=2 [11624..11864) r0=[1..15] in 79.96s (3.00 orb/s): 3D_B=36(max=84) 3D_A=10(max=86) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=2 [11624..11864) r0=[1..15] in 125.64s (1.91 orb/s): 3D_B=36(max=84) 3D_A=10(max=86) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=3 [11404..11644) r0=[1..15] in 67.53s (3.55 orb/s): 3D_B=47(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=3 [11404..11644) r0=[1..15] in 77.49s (3.10 orb/s): 3D_B=47(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+==> M5_V3 DONE ci=3 [2184..2424) r0=[1..15] in 78.17s (3.07 orb/s): 3D_B=35(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+ORIG ==> M5_V3 DONE ci=3 [2184..2424) r0=[1..15] in 77.17s (3.11 orb/s): 3D_B=35(max=82) 3D_A=0(max=0) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+FINISHED

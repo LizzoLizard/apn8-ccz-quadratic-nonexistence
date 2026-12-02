@@ -4,5 +4,6 @@ lean/.lake/
 *.aux
 *.log
 !logs/*.log
+!logs/**/*.log
 .DS_Store
 private/
