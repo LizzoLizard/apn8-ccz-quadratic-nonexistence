@@ -1,0 +1,20 @@
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+Host CPUs: 8
+CPUs available to process: 8
+MemTotal:       53467180 kB
+$ git clone -q https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence.git /tmp/apn8-source-jwlgbczo/source
+$ git checkout -q --detach 814c919215be2433978f88f994082705cd8b104d
+$ git rev-parse HEAD
+814c919215be2433978f88f994082705cd8b104d
+$ cc --version
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+$ cc -O3 -march=native -pthread 06_profile_440_branch12_cpu.c -o b2
+$ ./b2 alt3 1 8
+==> DONE Alt3[1] in 617.51s (7.3/s): EXHAUSTED 4520/4520 | 3D_ge80=414594(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!
+$ ./b2 alt3 2 8
+==> DONE Alt3[2] in 482.00s (7.4/s): EXHAUSTED 3564/3564 | 3D_ge80=332792(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!
+$ ./b2 alt3 3 8
+==> DONE Alt3[3] in 232.35s (7.3/s): EXHAUSTED 1706/1706 | 3D_ge80=157237(max=86) | 4D_ANY=0(max=0) | 4D_ge170=0!!

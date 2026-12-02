@@ -1,0 +1,25 @@
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+Host CPUs: 2
+CPUs available to process: 2
+MemTotal:       13286932 kB
+$ git clone -q https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence.git /tmp/apn8-source-a4bbum2c/source
+$ git checkout -q --detach 814c919215be2433978f88f994082705cd8b104d
+$ git rev-parse HEAD
+814c919215be2433978f88f994082705cd8b104d
+$ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
+Tesla T4, 580.82.07, 15360 MiB
+$ nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+$ nvcc -O3 -arch=native 07_profile_440_branch1_cuda.cu -o b1
+$ ./b1 1
+==> GPU DONE ORB9[1] [0..2542) in 48.62s (52.3/s): 3D_ge80=234882(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0 | ovf=0!!
+$ ./b1 2
+==> GPU DONE ORB9[2] [0..22360) in 453.13s (49.3/s): 3D_ge80=2177542(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0 | ovf=0!!
+$ ./b1 3
+==> GPU DONE ORB9[3] [0..15313) in 313.35s (48.9/s): 3D_ge80=1444718(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0 | ovf=0!!
+$ ./b1 8
+==> GPU DONE ORB9[8] [0..23349) in 475.26s (49.1/s): 3D_ge80=2181630(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0 | ovf=0!!

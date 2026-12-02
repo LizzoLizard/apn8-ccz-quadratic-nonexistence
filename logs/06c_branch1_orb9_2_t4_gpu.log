@@ -1,0 +1,25 @@
+CUDA_V1 ORB9[2]: |Aut|=6 | valid P1=134160 | EXACT Aut-orbits=22360 | Running [0..22360) (22360 orbits)...
+  [GPU progress] 1000 / 22360 (4.5%) in 19.3s (51.9/s) | 3D=96309(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 2000 / 22360 (8.9%) in 39.1s (51.2/s) | 3D=191744(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 3000 / 22360 (13.4%) in 59.1s (50.7/s) | 3D=287980(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 4000 / 22360 (17.9%) in 79.3s (50.5/s) | 3D=383314(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 5000 / 22360 (22.4%) in 99.4s (50.3/s) | 3D=481220(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 6000 / 22360 (26.8%) in 119.6s (50.2/s) | 3D=579100(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 7000 / 22360 (31.3%) in 139.7s (50.1/s) | 3D=674460(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 8000 / 22360 (35.8%) in 159.9s (50.0/s) | 3D=772670(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 9000 / 22360 (40.3%) in 180.0s (50.0/s) | 3D=869908(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 10000 / 22360 (44.7%) in 200.1s (50.0/s) | 3D=968332(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 11000 / 22360 (49.2%) in 220.3s (49.9/s) | 3D=1065457(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 12000 / 22360 (53.7%) in 240.5s (49.9/s) | 3D=1162833(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 13000 / 22360 (58.1%) in 260.6s (49.9/s) | 3D=1259867(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 14000 / 22360 (62.6%) in 281.0s (49.8/s) | 3D=1359328(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 15000 / 22360 (67.1%) in 301.5s (49.8/s) | 3D=1458699(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 16000 / 22360 (71.6%) in 322.0s (49.7/s) | 3D=1555595(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 17000 / 22360 (76.0%) in 342.5s (49.6/s) | 3D=1649953(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 18000 / 22360 (80.5%) in 363.2s (49.6/s) | 3D=1749242(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 19000 / 22360 (85.0%) in 383.6s (49.5/s) | 3D=1848628(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 20000 / 22360 (89.4%) in 404.3s (49.5/s) | 3D=1946091(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 21000 / 22360 (93.9%) in 425.0s (49.4/s) | 3D=2044201(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 22000 / 22360 (98.4%) in 445.7s (49.4/s) | 3D=2141963(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+  [GPU progress] 22360 / 22360 (100.0%) in 453.1s (49.3/s) | 3D=2177542(max=88) | 4D_ANY=0 | 4D_170=0 | ovf=0
+==> GPU DONE ORB9[2] [0..22360) in 453.13s (49.3/s): 3D_ge80=2177542(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0 | ovf=0!!

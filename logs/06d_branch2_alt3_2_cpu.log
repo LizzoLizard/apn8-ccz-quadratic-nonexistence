@@ -1,0 +1,10 @@
+TURBO_V3 Alt3[2]: |Aut|=8 | valid P1=28512 | EXACT Aut-orbits=3564 | 8 threads...
+  [progress] 500 / 3564 (14.0%) in 68.4s (7.3/s)
+  [progress] 1000 / 3564 (28.1%) in 135.9s (7.4/s)
+  [progress] 1500 / 3564 (42.1%) in 203.6s (7.4/s)
+  [progress] 2000 / 3564 (56.1%) in 271.5s (7.4/s)
+  [progress] 2500 / 3564 (70.1%) in 339.0s (7.4/s)
+  [progress] 3000 / 3564 (84.2%) in 406.8s (7.4/s)
+  [progress] 3500 / 3564 (98.2%) in 473.7s (7.4/s)
+  [progress] 3564 / 3564 (100.0%) in 482.0s (7.4/s)
+==> DONE Alt3[2] in 482.00s (7.4/s): EXHAUSTED 3564/3564 | 3D_ge80=332792(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!
