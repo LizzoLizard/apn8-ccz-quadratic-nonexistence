@@ -1,0 +1,14 @@
+ORB9[0] AUDIT: |Aut|=24 valid=61152 images_outside_valid=0 closure_orbits=2548 (verifier 2548) orbit_stab_failures=0 sum_orbit_sizes=61152
+ORB9[1] AUDIT: |Aut|=24 valid=61008 images_outside_valid=0 closure_orbits=2542 (verifier 2542) orbit_stab_failures=0 sum_orbit_sizes=61008
+ORB9[2] AUDIT: |Aut|=6 valid=134160 images_outside_valid=0 closure_orbits=22360 (verifier 22360) orbit_stab_failures=0 sum_orbit_sizes=134160
+ORB9[3] AUDIT: |Aut|=6 valid=91878 images_outside_valid=0 closure_orbits=15313 (verifier 15313) orbit_stab_failures=0 sum_orbit_sizes=91878
+ORB9[4] AUDIT: |Aut|=2 valid=190524 images_outside_valid=0 closure_orbits=95262 (verifier 95262) orbit_stab_failures=0 sum_orbit_sizes=190524
+ORB9[5] AUDIT: |Aut|=6 valid=187422 images_outside_valid=0 closure_orbits=31237 (verifier 31237) orbit_stab_failures=0 sum_orbit_sizes=187422
+ORB9[6] AUDIT: |Aut|=1 valid=187963 images_outside_valid=0 closure_orbits=187963 (verifier 187963) orbit_stab_failures=0 sum_orbit_sizes=187963
+ORB9[7] AUDIT: |Aut|=4 valid=190720 images_outside_valid=0 closure_orbits=47680 (verifier 47680) orbit_stab_failures=0 sum_orbit_sizes=190720
+ORB9[8] AUDIT: |Aut|=4 valid=93396 images_outside_valid=0 closure_orbits=23349 (verifier 23349) orbit_stab_failures=0 sum_orbit_sizes=93396
+ORB9[9] AUDIT: |Aut|=360 valid=61200 images_outside_valid=0 closure_orbits=170 (verifier 170) orbit_stab_failures=0 sum_orbit_sizes=61200
+Alt3[0] AUDIT: |Aut|=24 valid=19752 images_outside_valid=0 closure_orbits=823 (verifier 823) orbit_stab_failures=0 sum_orbit_sizes=19752
+Alt3[1] AUDIT: |Aut|=8 valid=36160 images_outside_valid=0 closure_orbits=4520 (verifier 4520) orbit_stab_failures=0 sum_orbit_sizes=36160
+Alt3[2] AUDIT: |Aut|=8 valid=28512 images_outside_valid=0 closure_orbits=3564 (verifier 3564) orbit_stab_failures=0 sum_orbit_sizes=28512
+Alt3[3] AUDIT: |Aut|=24 valid=40944 images_outside_valid=0 closure_orbits=1706 (verifier 1706) orbit_stab_failures=0 sum_orbit_sizes=40944

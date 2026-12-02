@@ -1,0 +1,4 @@
+shear rank=16, free bits=8
+TURBO_V3 ORB9[9]: |Aut|=360 | valid P1=61200 | EXACT Aut-orbits=170 | 10 threads...
+  [progress] 170 / 170 (100.0%) in 22.4s (7.6/s)
+==> DONE ORB9[9] in 22.38s (7.6/s): EXHAUSTED 170/170 | 3D_ge80=16930(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!

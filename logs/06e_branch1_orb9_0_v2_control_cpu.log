@@ -1,0 +1,9 @@
+shear rank=16, free bits=8
+TURBO_V3 ORB9[0]: |Aut|=24 | valid P1=61152 | EXACT Aut-orbits=2548 | 10 threads...
+  [progress] 500 / 2548 (19.6%) in 68.3s (7.3/s)
+  [progress] 1000 / 2548 (39.2%) in 130.6s (7.7/s)
+  [progress] 1500 / 2548 (58.9%) in 196.4s (7.6/s)
+  [progress] 2000 / 2548 (78.5%) in 253.5s (7.9/s)
+  [progress] 2500 / 2548 (98.1%) in 307.9s (8.1/s)
+  [progress] 2548 / 2548 (100.0%) in 313.1s (8.1/s)
+==> DONE ORB9[0] in 313.11s (8.1/s): EXHAUSTED 2548/2548 | 3D_ge80=229823(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!

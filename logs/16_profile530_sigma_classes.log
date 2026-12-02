@@ -1,0 +1,32 @@
+30 GL(W2)-classes
+sigma (1, 2, 3, 4, 5, 6, 7) orbit 168 linear normalizable dim/coord 3 VALID
+sigma (1, 2, 3, 4, 5, 7, 6) orbit 168 nonlin normalizable dim/coord 3 VALID
+sigma (1, 2, 3, 4, 6, 5, 7) orbit 168 nonlin normalizable dim/coord 3 VALID
+sigma (1, 2, 3, 4, 6, 7, 5) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 3, 4, 7, 5, 6) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 3, 4, 7, 6, 5) orbit 168 nonlin normalizable dim/coord 3 VALID
+sigma (1, 2, 4, 3, 5, 6, 7) orbit 168 nonlin NOT-normalizable(skipped by 05b/c) dim/coord 3 VALID
+sigma (1, 2, 4, 3, 5, 7, 6) orbit 168 nonlin NOT-normalizable(skipped by 05b/c) dim/coord 2 invalid
+sigma (1, 2, 4, 3, 6, 5, 7) orbit 168 nonlin NOT-normalizable(skipped by 05b/c) dim/coord 2 invalid
+sigma (1, 2, 4, 3, 6, 7, 5) orbit 168 nonlin NOT-normalizable(skipped by 05b/c) dim/coord 2 VALID
+sigma (1, 2, 4, 3, 7, 5, 6) orbit 168 nonlin NOT-normalizable(skipped by 05b/c) dim/coord 2 VALID
+sigma (1, 2, 4, 3, 7, 6, 5) orbit 168 nonlin NOT-normalizable(skipped by 05b/c) dim/coord 2 invalid
+sigma (1, 2, 5, 3, 4, 6, 7) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 5, 3, 4, 7, 6) orbit 168 nonlin normalizable dim/coord 3 VALID
+sigma (1, 2, 5, 3, 6, 4, 7) orbit 168 nonlin normalizable dim/coord 2 VALID
+sigma (1, 2, 5, 3, 6, 7, 4) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 5, 3, 7, 4, 6) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 5, 3, 7, 6, 4) orbit 168 nonlin normalizable dim/coord 2 VALID
+sigma (1, 2, 6, 3, 4, 5, 7) orbit 168 nonlin normalizable dim/coord 2 VALID
+sigma (1, 2, 6, 3, 4, 7, 5) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 6, 3, 5, 4, 7) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 6, 3, 5, 7, 4) orbit 168 nonlin normalizable dim/coord 2 VALID
+sigma (1, 2, 6, 3, 7, 4, 5) orbit 168 nonlin normalizable dim/coord 3 VALID
+sigma (1, 2, 6, 3, 7, 5, 4) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 7, 3, 4, 5, 6) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 7, 3, 4, 6, 5) orbit 168 nonlin normalizable dim/coord 2 VALID
+sigma (1, 2, 7, 3, 5, 4, 6) orbit 168 nonlin normalizable dim/coord 2 VALID
+sigma (1, 2, 7, 3, 5, 6, 4) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 7, 3, 6, 4, 5) orbit 168 nonlin normalizable dim/coord 2 invalid
+sigma (1, 2, 7, 3, 6, 5, 4) orbit 168 nonlin normalizable dim/coord 3 VALID
+SUMMARY: 30 classes; VALID=16; VALID normalizable=13; VALID NOT-normalizable=3

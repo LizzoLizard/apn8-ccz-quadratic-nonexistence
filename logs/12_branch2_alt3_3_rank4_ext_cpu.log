@@ -1,0 +1,5 @@
+[EXT rank-4 W1 forms only] TURBO_V3 Alt3[3]: |Aut|=24 | valid P1=26064 | EXACT Aut-orbits=1086 | 10 threads...
+  [progress] 500 / 1086 (46.0%) in 44.4s (11.3/s)
+  [progress] 1000 / 1086 (92.1%) in 90.3s (11.1/s)
+  [progress] 1086 / 1086 (100.0%) in 98.6s (11.0/s)
+==> DONE Alt3[3] in 98.56s (11.0/s): EXHAUSTED 1086/1086 | 3D_ge80=38139(max=88) | 4D_ANY=0(max=0) | 4D_ge170=0!!

@@ -1,0 +1,39 @@
+rank3=37800 reached=37800 |Stab(C0)|=10752 (expect 10752)
+compatible b: 20272 ; Stab(C0)-orbits of 2D valid subspaces through C0: 6
+k=0 r=0x1026 |L|=4100 new subspaces=352
+k=1 r=0x1028 |L|=4240 new subspaces=280
+k=2 r=0x1084 |L|=4224 new subspaces=288
+k=3 r=0x1260 |L|=4332 new subspaces=1192
+k=4 r=0x1280 |L|=4224 new subspaces=388
+k=5 r=0x8012 |L|=4240 new subspaces=278
+table size 2778
+ORBITS: 17
+orbit  0:      39 table members | common right kernel=YES | linear left-kernel map=no
+orbit  1:     102 table members | common right kernel=YES | linear left-kernel map=no
+orbit  2:      41 table members | common right kernel=YES | linear left-kernel map=no
+orbit  3:      79 table members | common right kernel=YES | linear left-kernel map=no
+orbit  4:      30 table members | common right kernel=YES | linear left-kernel map=no
+orbit  5:       4 table members | common right kernel=YES | linear left-kernel map=no
+orbit  6:       9 table members | common right kernel=YES | linear left-kernel map=no
+orbit  7:     120 table members | common right kernel=no | linear left-kernel map=no
+orbit  8:     207 table members | common right kernel=no | linear left-kernel map=no
+orbit  9:     140 table members | common right kernel=no | linear left-kernel map=no
+orbit 10:    1088 table members | common right kernel=no | linear left-kernel map=no
+orbit 11:     280 table members | common right kernel=no | linear left-kernel map=no
+orbit 12:     140 table members | common right kernel=no | linear left-kernel map=no
+orbit 13:      52 table members | common right kernel=no | linear left-kernel map=no
+orbit 14:     296 table members | common right kernel=no | linear left-kernel map=no
+orbit 15:     139 table members | common right kernel=no | linear left-kernel map=no
+orbit 16:      12 table members | common right kernel=no | linear left-kernel map=YES
+SUMMARY: 17 orbits, 7 with common right kernel, 1 linear-kernel, 9 other
+ORB9[0] -> orbit 13
+ORB9[1] -> orbit 15
+ORB9[2] -> orbit 7
+ORB9[3] -> orbit 8
+ORB9[4] -> orbit 11
+ORB9[5] -> orbit 14
+ORB9[6] -> orbit 10
+ORB9[7] -> orbit 12
+ORB9[8] -> orbit 9
+ORB9[9] -> orbit 16
+$D/orb17b  3.45s user 0.03s system 96% cpu 3.597 total

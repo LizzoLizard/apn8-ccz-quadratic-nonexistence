@@ -25,7 +25,15 @@ $CC -O3 -pthread "$ROOT/verify_c/06_profile_440_branch12_cpu.c" -o "$BUILD_DIR/0
 $CC -O3 -pthread "$ROOT/verify_c/08_profile_440_branch3_cpu.c" -o "$BUILD_DIR/08_profile_440_branch3_cpu"
 $CC -O3 "$ROOT/verify_c/10_posctrl_6bit_kim.c" -o "$BUILD_DIR/10_posctrl_6bit_kim"
 $CC -O3 "$ROOT/verify_c/11_dim5_caseAB_exhaustive.c" -o "$BUILD_DIR/11_dim5_caseAB_exhaustive"
-echo "  All 11 C verifiers compiled cleanly."
+$CC -O3 -pthread "$ROOT/verify_c/05d_profile530_nonnormalizable_bijections.c" -I"$ROOT/verify_c" -o "$BUILD_DIR/05d"
+$CC -O3 -pthread "$ROOT/verify_c/06v2_profile_440_branch12_cpu.c" -o "$BUILD_DIR/06v2"
+$CC -O3 -pthread "$ROOT/verify_c/12_profile_440_branch2_rank4_ext.c" -o "$BUILD_DIR/12"
+$CC -O3 "$ROOT/verify_c/14_dim5_caseA_nullity5.c" -o "$BUILD_DIR/14"
+$CC -O3 "$ROOT/verify_c/15_profile440_branch_split.c" -o "$BUILD_DIR/15"
+$CC -O3 "$ROOT/verify_c/17_branch1_caseI_orbit_classification.c" -o "$BUILD_DIR/17"
+$CC -O3 "$ROOT/verify_c/18_dim5_VB_stabilizer.c" -o "$BUILD_DIR/18"
+$CC -O3 -pthread "$ROOT/verify_c/19_symmetry_audit_06v2.c" -o "$BUILD_DIR/19"
+echo "  All C verifiers compiled cleanly."
 
 echo ""
 echo "=== [3/4] Running fast deterministic C verifications + 6-bit positive control ==="
@@ -39,6 +47,17 @@ echo "--- Profile (5,3,0): All 6 Stab(V_B) orbits x all 13 valid bijections ---"
 "$BUILD_DIR/05a_profile_530_altQ_5orbits" | tail -n 6
 "$BUILD_DIR/05b_profile_530_sid140_and_24bijs" | tail -n 6
 "$BUILD_DIR/05c_profile_530_nonlin12_6orbits" | tail -n 8
+echo "--- Profile (5,3,0): the 3 non-normalizable valid bijection classes (05d) + class census ---"
+"$BUILD_DIR/05d" | tail -n 1
+python3 -I "$ROOT/verify_c/16_profile530_sigma_classes.py" | tail -n 1
+echo "--- Independent re-derivations: Case A nullity, Stab(V_B), branch split, 17 Case I orbits ---"
+"$BUILD_DIR/14" | tail -n 2
+"$BUILD_DIR/18"
+"$BUILD_DIR/15" | tail -n 3
+"$BUILD_DIR/17" | grep -E "SUMMARY|ORB9"
+echo "--- Symmetry audit of the Aut-orbit reduction (ORB9[0], Alt3[0]) ---"
+"$BUILD_DIR/19" orb9 0 1 | grep AUDIT
+"$BUILD_DIR/19" alt3 0 1 | grep AUDIT
 echo "--- Profile (5,5,2): All 6 Stab(V_B) orbits (830 subspaces, 260,075,520 C_2 bijections) ---"
 "$BUILD_DIR/04_profile_552_exhaust" | tail -n 6
 
@@ -48,6 +67,8 @@ if [ "${FULL_REPLAY:-0}" = "1" ]; then
   NTHR="${NTHR:-$( (command -v nproc >/dev/null && nproc) || sysctl -n hw.ncpu)}"
   "$BUILD_DIR/06_profile_440_branch12_cpu" orb9 0 "$NTHR" | grep "DONE"
   for i in 0 1 2 3; do "$BUILD_DIR/06_profile_440_branch12_cpu" alt3 "$i" "$NTHR" | grep "DONE"; done
+  "$BUILD_DIR/06v2" orb9 9 "$NTHR" | grep "DONE"
+  for i in 0 1 2 3; do "$BUILD_DIR/12" alt3 "$i" "$NTHR" | grep "DONE"; done
 fi
 
 echo ""

@@ -1,0 +1,12 @@
+=== 05d: 3 NON-NORMALIZABLE VALID BIJECTION CLASSES x 6 Stab(V_B) ORBITS ===
+  sigma #0: dim/coord = 2
+  sigma #1: dim/coord = 2
+  sigma #2: dim/coord = 3
+  sid=  0 (3 non-normalizable valid bijections, 34816 Q's): TRIPLE HITS = 0
+  sid= 18 (3 non-normalizable valid bijections, 34816 Q's): TRIPLE HITS = 0
+  sid=  2 (3 non-normalizable valid bijections, 34816 Q's): TRIPLE HITS = 0
+  sid=140 (3 non-normalizable valid bijections, 34816 Q's): TRIPLE HITS = 0
+  sid=122 (3 non-normalizable valid bijections, 34816 Q's): TRIPLE HITS = 0
+  sid= 19 (3 non-normalizable valid bijections, 34816 Q's): TRIPLE HITS = 0
+==> 05d TOTAL (208896 Q's x 2^30 P's): HITS = 0
+./05d  11.00s user 0.08s system 506% cpu 2.189 total

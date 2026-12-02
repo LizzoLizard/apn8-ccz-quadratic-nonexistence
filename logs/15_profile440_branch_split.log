@@ -1,0 +1,5 @@
+passing maps: 37801
+  image dim 0: 1
+  image dim 3: 37800
+  dim3 with common radical (Alt3 type): 37800 | any other nonzero image: 0
+./split  0.58s user 0.01s system 91% cpu 0.637 total
