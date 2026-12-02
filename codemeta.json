@@ -13,13 +13,13 @@
     }
   ],
   "license": "https://spdx.org/licenses/MIT",
-  "identifier": "https://doi.org/10.5281/zenodo.24730440",
+  "identifier": "https://doi.org/10.5281/zenodo.24763912",
   "codeRepository": "https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence",
   "url": "https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "dateCreated": "2026-12-01",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-02",
+  "datePublished": "2026-12-02",
   "programmingLanguage": [
     {"@type": "ComputerLanguage", "name": "Lean", "version": "4.15.0", "url": "https://lean-lang.org"},
     {"@type": "ComputerLanguage", "name": "C"},

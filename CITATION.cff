@@ -7,13 +7,16 @@ authors:
     affiliation: "Rowan University"
     email: "ologicstudy@gmail.com"
 type: software
-date-released: 2026-12-01
-version: "v1.0.0"
-doi: "10.5281/zenodo.24730440"
+date-released: 2026-12-02
+version: "v1.1.0"
+doi: "10.5281/zenodo.24763912"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24730440"
-    description: "Zenodo archive of v1.0.0"
+    value: "10.5281/zenodo.24763912"
+    description: "Zenodo archive of v1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.24730439"
+    description: "Concept DOI (all versions)"
 license: MIT
 keywords:
   - APN functions
@@ -42,5 +45,5 @@ preferred-citation:
       given-names: "Daniel Ayomide"
       affiliation: "Rowan University"
   year: 2026
-  doi: "10.5281/zenodo.24730440"
+  doi: "10.5281/zenodo.24763912"
   notes: "Preprint"
