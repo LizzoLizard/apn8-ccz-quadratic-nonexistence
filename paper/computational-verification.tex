@@ -1,0 +1,203 @@
+\documentclass[10pt]{article}
+\input{preamble}
+\usepackage{fancyvrb}
+\hypersetup{pdftitle={Computational Verification Supplement for Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions},pdfauthor={Daniel Ayomide Shittu}}
+\title{Computational Verification Supplement\\[0.4em]\large Nonexistence of 8-Bit APN Permutations\\CCZ-Equivalent to Quadratic Functions}
+\author{Daniel Ayomide Shittu}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Release and conventions}
+The companion data are release v1.2.0, archived at \url{https://doi.org/10.5281/zenodo.24772549}. Its verifiers and logs are byte-identical to those of release v1.1.0 (\url{https://doi.org/10.5281/zenodo.24763912}), and it adds the paper sources, the audit scripts in \path{paper/} and the folder \path{controls/}. Paths are relative to the release. Bare verifier filenames are in \path{verify_c/}. The symbols \(C^{(i)},M^{(i)},V^i\) in the manuscript denote the arrays and quotient representatives listed here. Computations use exact binary linear algebra and integer counters. A three-dimensional hit is a plane surviving the particular program's partial conditions. It is counted by that program's enumeration convention and can have more than one anchoring basis. A four-dimensional hit is the extension reported by the program. All final exclusion runs below report zero such hits.
+
+\section*{Index of computational dependencies}
+Proposition numbers refer to the manuscript. Appendices~A and~B give the mathematical coverage arguments and representative constructions. Appendix~D identifies the finite statements checked in Lean and the external hypotheses of its master theorem. Numbered programs and log prefixes are relative to \path{verify_c/} and \path{logs/}, respectively.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}
+                  >{\raggedright\arraybackslash}p{.36\linewidth}
+                  >{\raggedright\arraybackslash}p{.44\linewidth}@{}}
+\toprule
+Proposition & Finite claim & Programs and records\\
+\midrule
+5.1 & Six-space census and both mixed-column exclusions &
+Programs 01--03, logs with the same prefixes.\\
+6.1 & Five-space census, column nullity, and the orbit of the canonical space &
+Programs 11, 14, 18, logs with the same prefixes.\\
+6.2--6.3 & Complete mixed-column census and the \((5,5,2)\) exclusion &
+\path{audit_case_b_830.py}, program 04, \path{04_profile_552_exhaust.log}.\\
+6.4 & \((5,3,0)\) exclusion, including the three collinear-preimage classes &
+Programs 16 and 05a--05d. Section~\ref{supp:small} matches these to the logs.\\
+8.2 & Seventeen zero-image classes, including the seven common-right-radical classes &
+Program 17 and \path{17_branch1_caseI_orbit_classification.log}.\\
+8.3 & Nine quotient-action orbits and four full-action classes &
+\path{paper/audit_alt3_orbits.py}.\\
+10.1 & Branch~1, including the linear radical-map class &
+Programs 06, 06v2, 07. Logs 06a, 06c, 06e and \path{branch1_sig2_l4_COMPLETE.log}.\\
+10.1 & Branch~2, including first-side rank-four components &
+Programs 06 and 12. Logs 06b, 06d, and 12.\\
+10.2 & Branch~3, rank-six baseline with the stronger projection condition &
+Program 09 and \path{branch3_a100_COMPLETE.log}.\\
+10.2 & Branch~3, rank-four and relaxed projection cases &
+Program 21, shards in \path{21_branch3_delta/}, and \path{21_branch3_coverage.log}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Six- and five-dimensional projections}\label{supp:small}
+\begin{description}
+\item[Dimension six.]
+\path{01_dim6_classify_alt6.c} visits three normalized roots. The first two have \(56\) initial coset candidates each, and the distinct-radical pair has \(788\). The eight six-spaces all occur through the second repeated-radical root. The six and two spaces of the two multiplicity patterns are used by \path{02_dim6_exhaust_non_alt3.c} and \path{03_dim6_exhaust_alt3.c}, respectively. In each space \(2^{30}=1{,}073{,}741{,}824\) quotient columns are tested. The six searches each retain \(55{,}681\) columns injective off their zero set, and the two others each retain \(268{,}129\). The logs show zero columns with empty zero set and zero admissible triples. The logged wall times for the two extension programs are \(68.813\) and \(156.521\) seconds. The underlying field-four type was recovered in the classification as a positive control. The partition condition is satisfiable in the smaller geometry \(\PG(1,4)=\mathbb{F}_4^2\): among pairs \((B_1,B_2)\) of \(4\times4\) matrices over \(\F\), exactly \(67{,}680\) make each of the five lines the zero line of one of \(B_1,B_2,B_1+B_2\) with the other two invertible on it, without all lines sharing one zero form, and \(2{,}688\) have \(B_1+B_2\) zero on all five lines (\path{controls/tier3_alt3f4_kill_probe.py} and its log).
+
+\item[Five-space classification.]
+\path{11_dim5_caseAB_exhaustive.c} checks all \(109{,}221{,}651\) five-spaces by their reduced row-echelon bases and tests perfect matchings between forms and radical directions. There are \(129{,}024\) constant-rank-four passers and \(868\) rank-two-containing passers, each of the latter with the rank-two star hyperplane. \path{14_dim5_caseA_nullity5.c} gives nullity five for all \(129{,}024\), in \(6.598\) seconds in the archived run. \path{18_dim5_VB_stabilizer.c} runs over all \(9{,}999{,}360\) elements of \(\GL_5(\F)\), giving orbit size \(868\) and stabilizer order \(11{,}520\).
+
+\item[Profile \((5,5,2)\).]
+The replay in Section~\ref{supp:case-b-replay} regenerates the complete input list in \path{case_b_830.h} for \path{04_profile_552_exhaust.c}. The quotient representatives \(V^0,\ldots,V^5\) are source indices \(0,2,18,19,122,140\). Their orbit sizes are \(20,120,120,120,360,90\). The six runs actually test \(5{,}152\) accepted first-side triples, \(63{,}616\) accepted quadruples after the second diagonal selection and \(5{,}012{,}480\) mixed-block bijections. Weighting by orbit size gives \(259{,}200\), \(2{,}822{,}400\) and \(260{,}075{,}520\), respectively. No second-side pure-block completion gives the required disjointness. The released completion log records the six exclusion runs. The positive control is \path{controls/tier3_552_posctrl_autopsy.c}, which uses the same kernel and linear-system routines. For five quadruples of each of the types \((2,2,2)\) and \((2,4,4)\) it finds \(12{,}080\) and \(6{,}528\) self-disjoint second-side blocks when the first-side kernel condition is dropped, and none when it is restored.
+
+\item[Profile \((5,3,0)\).]
+\path{16_profile530_sigma_classes.py} enumerates \(30\) domain-equivalence classes and retains \(16\). The linear class, also covering the invertible lower diagonal, is checked by \path{05a_profile_530_altQ_5orbits.c} and \path{05b_profile_530_sid140_and_24bijs.c}, accounting for \(196{,}608\) choices of \(Q\). For the twelve nonlinear normalizable classes, \path{05c_profile_530_nonlin12_6orbits.c} checks \(1{,}216{,}512\) choices. For the three with collinear preimages, \path{05d_profile530_nonnormalizable_bijections.c} checks \(208{,}896\) further choices. For each of the \(1{,}622{,}016\) assignments of \(Q\), \(2^{30}\) assignments of \(P\) are represented by basis-list compatibility. No compatible triple occurs. The matching logs for these four programs are \path{05b_profile_530_altQ_5reps.log}, \path{05c_profile_530_sid140_and_24bijs.log}, \path{05_profile_530_nonlin12.log} and \path{05d_profile530_nonnormalizable_bijections.log}.
+\end{description}
+
+\section{The complementary four-dimensional profile}
+\path{15_profile440_branch_split.c} checks \(2^{24}\) maps to \(\Alt_4(\F)\) and finds \(37{,}801\) passing the radical matching test, one with zero image and \(37{,}800\) of \(\Alt_3\) image type. \path{17_branch1_caseI_orbit_classification.c} verifies the six two-space roots, \(2{,}778\) rooted four-spaces and seventeen equivalence classes. Seven have a common right radical, one has a linear left radical map and nine have nonlinear left radical maps. In the tables \(C^{(i)}\) is source \code{ORB9[i]}, and \(M^{(i)}\) is \code{ORB\_M4[i]} or \code{Alt3[i]}.
+
+To replay Proposition~8.3, run \code{python3 audit\_alt3\_orbits.py} from either companion bundle. This independent check enumerates the \(448\) normalized column spaces of Appendix~B and acts on them by simultaneous congruence. It verifies the nine quotient-action orbit sizes and checks that the four published representative orbits are disjoint and cover all \(448\) spaces. It uses only the Python standard library.
+
+\subsection{Branch 1}
+\begin{center}
+\begin{tabular}{crrrrl}
+\toprule
+Class & Stabilizer & Valid \(P\)'s & Orbits & Three-dimensional hits & Seconds / device\\
+\midrule
+\(C^{(0)}\)&24&61,152&2,548&229,823&280.59 CPU\\
+\(C^{(1)}\)&24&61,008&2,542&234,882&48.62 T4\\
+\(C^{(2)}\)&6&134,160&22,360&2,177,542&453.13 T4\\
+\(C^{(3)}\)&6&91,878&15,313&1,444,718&313.35 T4\\
+\(C^{(4)}\)&2&190,524&95,262&9,581,188&783.14 L4\\
+\(C^{(5)}\)&6&187,422&31,237&3,136,197&254.30 L4\\
+\(C^{(6)}\)&1&187,963&187,963&18,741,267&1521.75 L4\\
+\(C^{(7)}\)&4&190,720&47,680&4,713,829&383.74 L4\\
+\(C^{(8)}\)&4&93,396&23,349&2,181,630&475.26 T4\\
+\(C^{(9)}\)&360&61,200&170&16,930&22.38 CPU\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ordinary CPU run uses \path{06_profile_440_branch12_cpu.c}, the linear-kernel control and revised CPU implementation use \path{06v2_profile_440_branch12_cpu.c}, and the GPUs use \path{07_profile_440_branch1_cuda.cu}. The L4 archive comprises \(362{,}142\) orbits and \(36{,}172{,}481\) plane hits. The T4 logs record zero buffer overflows. The separate Colab replay folder accompanying the downloaded copy records a Tesla T4 with \(15{,}360\) MiB and CUDA~13.0 for the four T4 runs. The \(C^{(1)}\) CPU cross-check took \(461.06\) seconds and agrees at \(234{,}882\) plane hits and zero extensions. For \(C^{(0)}\), the revised CPU verifier gives the same \(229{,}823\) plane hits and zero extensions as the original.
+
+\subsection{Branch 2}
+\begin{center}
+\begin{tabular}{ccrrrr}
+\toprule
+First-side ranks & Class & Valid \(P\)'s & Orbits & Plane hits & CPU seconds\\
+\midrule
+ All six & \(M^{(0)}\) &19,752&823&77,022&77.54\\
+ All six & \(M^{(1)}\) &36,160&4,520&414,594&617.51\\
+ All six & \(M^{(2)}\) &28,512&3,564&332,792&482.00\\
+ All six & \(M^{(3)}\) &40,944&1,706&157,237&232.35\\
+ Some four & \(M^{(0)}\) &4,104&171&5,586&11.20\\
+ Some four & \(M^{(1)}\) &14,960&1,870&65,472&134.05\\
+ Some four & \(M^{(2)}\) &6,872&859&29,581&50.08\\
+ Some four & \(M^{(3)}\) &26,064&1,086&38,139&98.56\\
+\bottomrule
+\end{tabular}
+\end{center}
+The stabilizer orders for the four mixed templates are \(24,8,8,24\). The two searches use \path{06_profile_440_branch12_cpu.c} and \path{12_profile_440_branch2_rank4_ext.c}. The first family has \(10{,}613\) orbits. The rank-four family has \(3{,}986\) orbits and \(138{,}778\) plane hits. The CPU logs report eight threads for the first family and ten for the second. Every run returns zero extensions.
+
+\subsection{Branch 3}
+The baseline rank-six search with the stronger projection condition uses \path{09_profile_440_branch3_cuda.cu} on an A100, with \path{08_profile_440_branch3_cpu.c} as the CPU reference. The \(125{,}368\) valid \(P\)'s have the same \(10{,}613\) orbits as in the first Branch~2 calculation.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Class & Orbits & Plane hits avoiding the axis & Through the axis & GPU seconds\\
+\midrule
+\(M^{(0)}\)&823&39,632,653&1,276,870&981.36\\
+\(M^{(1)}\)&4,520&217,184,480&6,760,313&5398.32\\
+\(M^{(2)}\)&3,564&171,343,194&5,457,987&4255.39\\
+\(M^{(3)}\)&1,706&81,964,057&2,513,434&2041.93\\
+\midrule
+Total&10,613&510,124,384&16,008,604&\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four completion lines have both extension counters zero and \code{ovf=0}. The complementary computation, \path{21_profile_440_branch3_delta_cpu.c}, covers \(46{,}844\) further rank-six first-side orbits and \(16{,}733\) orbits containing rank four. The latter admit rank four also on the second side. The initial \(682{,}323\) pairs \((P,r_0)\) become \(682{,}185\) with stabilizers alone and \(442{,}786\) after the derivative test. The test removes \(17\) complete \(P\) orbits.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Class & Orbits & Shards & Initial pairs & Retained pairs & Hits avoiding & Hits through\\
+\midrule
+\(M^{(0)}\)&1,667&12&19,354&12,870&100&6\\
+\(M^{(1)}\)&28,645&123&308,286&199,328&1,307&76\\
+\(M^{(2)}\)&13,698&62&150,585&98,724&926&42\\
+\(M^{(3)}\)&19,567&86&204,098&131,864&1,009&76\\
+\midrule
+Total&63,577&283&682,323&442,786&3,342&200\\
+\bottomrule
+\end{tabular}
+\end{center}
+The half-open shard intervals cover every index exactly once with the same rank settings. The maximum plane weights were \(84\) and \(86\) for the two types. The build and work census are recorded in \path{logs/21_branch3_delta/}, with the coverage parser output in \path{logs/21_branch3_coverage.log}. The independent derivative oracle tests \(2{,}373\) pairs, including all \(17\) removed orbits. Eight shards replayed on a Mac have matching counts, with the replay times ranging from \(67.53\) to \(234.65\) seconds in \path{logs/21_branch3_shard_repro_mac.log}.
+
+\section{Positive controls and evidence scope}
+The program \path{10_posctrl_6bit_kim.c} recovers \(1{,}150\) full APN permutation configurations among \(2{,}000\) changes of basis in the six-dimensional Kim model. This exercises the geometric reduction with a feasible case. The \path{19_symmetry_audit_06v2.c} log checks for each of the ten and four templates that the group preserves the retained set, that orbit sizes sum to that set's size, and that all orbit--stabilizer identities hold. The separate \path{20_symmetry_equivariance_06v2.c} audit compares twenty-four selected pairs \((P,gP)\) per tested template, covering \(C^{(0)},C^{(8)},C^{(9)},M^{(0)},M^{(1)},M^{(3)}\). It is a finite cross-check of the implementation of equivariance. The mathematical basis for equivariance is the action by congruence and reparametrization in the manuscript.
+
+The rank and radical tests and stored counters serve different purposes. A hash check confirms the byte identity of a release file; the accompanying enumeration proofs explain why a successful run excludes a mathematical configuration. The archived GPU counts report full intervals and zero overflow. For Branch~1 the CPU run of \(C^{(1)}\) gives the \(234{,}882\) plane hits of the T4 run. For the first Branch~3 template the CPU reference \path{08_profile_440_branch3_cpu.c} (orbits \(0\) to \(120\)) and a T4 run of \path{09_profile_440_branch3_cuda.cu} (orbits \(0\) to \(375\)) agree with the A100 log in every cumulative counter at all \(2\) and \(15\) shared checkpoints (\path{controls/compare_alt3_0_checkpoints.py}). The large GPU searches were checked here against their archived outputs. They are external computational results.
+
+\section{Replay}
+Run the following from the original release directory. The shell script checks Lean, compiles the C sources, runs the listed fast checks and validates the checksum manifest. A full replay uses the individual commands for the large computations as well.
+\begin{Verbatim}[fontsize=\small]
+LEAN_BIN=lean ./verify_all.sh
+shasum -a 256 -c SHA256SUMS.txt
+.build/02_dim6_exhaust_non_alt3
+.build/03_dim6_exhaust_alt3
+python3 verify_c/21_branch3_coverage_check.py \
+    logs/21_branch3_delta/pilot/*.log \
+    logs/21_branch3_delta/production/*.log
+\end{Verbatim}
+For an individual CPU run, compile with \code{cc -O3 -pthread}. After \code{verify\_all.sh} the CPU executables are under \path{.build/}. Branch~1 and the baseline Branch~2 CPU verifier accept \code{orb9} or \code{alt3}, then the class index and thread count. The same convention applies to the rank-four extension with \code{alt3}. The baseline Branch~3 CPU program accepts the class index, thread count, start index, count and optional radical index. Zero count selects the full remaining interval. Example calls follow.
+\begin{Verbatim}[fontsize=\small]
+.build/06v2 orb9 9 8
+.build/12 alt3 0 8
+.build/08_profile_440_branch3_cpu 0 8 0 0
+BRANCH3_DELTA=1 .build/21 0 8 24 240
+BRANCH3_LIST=1 BRANCH3_DELTA=1 .build/21 0 1
+ORACLE=1 BRANCH3_DELTA=1 .build/21 0 1 0 3
+\end{Verbatim}
+For the baseline CUDA programs, compile for the GPU in use. For example, \code{sm\_75}, \code{sm\_80} and \code{sm\_89} denote T4, A100 and L4. Allocate a build directory and use the corresponding architecture on each command.
+\begin{Verbatim}[fontsize=\small]
+mkdir -p .build
+nvcc -O3 -arch=sm_75 verify_c/07_profile_440_branch1_cuda.cu -o .build/07
+nvcc -O3 -arch=sm_80 verify_c/09_profile_440_branch3_cuda.cu -o .build/09
+.build/07 1 0 0
+.build/09 0 0 0 0
+\end{Verbatim}
+For full coverage run \code{07} for indices \(0,\ldots,8\) where CPU records are being replaced by GPU replays, and \code{09} for indices \(0,\ldots,3\). For the additional Branch~3 search, use the class and half-open intervals in the logs, or run every class by omitting the start and count arguments with \code{BRANCH3\_DELTA=1}. Use the coverage checker and compare the rank settings, totals and zero extension counters. The optional \code{FULL\_REPLAY=1} block in \code{verify\_all.sh} lists CPU replay selections, including one additional Branch~3 shard.
+
+\subsection{Regenerating the mixed-column list for Proposition 6.2}
+\label{supp:case-b-replay}
+From the release root, run the following command with Python~3. From either companion bundle, use \path{reference-v1.1.0/verify_c/case_b_830.h} and drop the \path{paper/} prefix.
+\begin{Verbatim}[fontsize=\small]
+python3 paper/audit_case_b_830.py verify_c/case_b_830.h
+\end{Verbatim}
+Write the bottom part of a column as \(D\alpha+tv\) as in Appendix~A of the manuscript, and put \(S=J^{-1}D\). Choosing a shear sets \(v=0\), and the remaining shear replaces \(S\) by \(S+J\). The script uses the unique symmetric representative with \(S_{14}=0\), using indices \(1,\ldots,4\). It enumerates the \(788{,}035\) reduced row-echelon bases of three-spaces in these nine coordinates and tests the rank-two radical incidences. Exactly \(830\) pass. The comparison reduces each released column modulo the shear space and compares the resulting three-spaces as sets. It finds equality, with no duplicate entries. To export the generated bases, append \code{--write-header generated\_case\_b\_830.h}. The verifier's source indices refer to the released header.
+
+\subsection*{SHA-256 anchors}
+The complete manifest is \path{SHA256SUMS.txt} in the release. Selected entries are recorded here, with the digest of the v1.1.0 manifest.
+\begin{small}
+\begin{description}
+\item[\path{SHA256SUMS.txt} (v1.1.0)]
+\path{d430c21efccfdae7ff67f20c28a78ad3f54e90d03243297c7b3d562273fec370}
+\item[\path{verify_c/case_b_830.h}]
+\path{13a12a156aa72afe83b72496bf80e86bdf236b7209f2cc14d979f08d8e83d5e0}
+\item[\path{logs/branch1_sig2_l4_COMPLETE.log}]
+\path{1ce5eef540a96bb79bb2dc5c87eed771b6a4ecfd2934b7eb9a59df4a9213f470}
+\item[\path{logs/branch3_a100_COMPLETE.log}]
+\path{e0ea0b8dd3d1fefe19b91832aef62f9146b2a8fa51b612e15582ac8c1d3270e7}
+\item[\path{logs/21_branch3_coverage.log}]
+\path{b1e11fdeac15611909a63b08d67bb177e359b8a64e5fb9b27402903e4fbd6b34}
+\item[\path{verify_c/21_profile_440_branch3_delta_cpu.c}]
+\path{9ed24ed3822232cc6e638dde92e967ff59ef9f456b8768f42307e7ffecb6b104}
+\end{description}
+\end{small}
+\end{document}

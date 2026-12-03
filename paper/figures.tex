@@ -1,0 +1,200 @@
+% TikZ diagrams for the geometric reductions in Sections 3, 6, 7, 9 and 10.
+\tikzset{
+  apn boundary/.style={draw=black!80, line width=.55pt},
+  apn incidence/.style={draw=black!60, line width=.45pt},
+  apn arrow/.style={->, draw=black!85, line width=.65pt},
+  apn point/.style={circle, draw=black!85, fill=white, inner sep=0pt, minimum size=4pt},
+  apn selected/.style={apn point, fill=black},
+  apn weight/.style={
+    circle, draw=black!80, fill=white, inner sep=0pt, minimum size=15pt,
+    font=\scriptsize
+  },
+  apn heavy point/.style={apn weight, fill=black!16, line width=.75pt},
+  apn heavy line/.style={draw=black, line width=1.05pt},
+  apn code/.style={
+    draw=black!70, fill=white, rounded corners=1pt, inner sep=1.8pt,
+    font=\scriptsize
+  }
+}
+
+\newcommand{\APNRadicalFigure}{%
+  \begin{tikzpicture}[font=\small]
+    \draw[apn boundary, fill=black!8, rounded corners=2pt]
+        (-5.88,-.29) rectangle (5.88,.29);
+    \node at (5.06,0) {\(U_i^\times\)};
+
+    \foreach \x/\j in {-3.90/1,-.70/2} {
+      \draw[apn boundary] (\x,.41) ellipse [x radius=1.30, y radius=.98];
+      \node at (\x,1.04) {\(R_{b_{\j}}^\times\)};
+      \node[apn point] at ({\x-.36},.56) {};
+      \node[apn point] at ({\x+.36},.56) {};
+      \node[apn selected] (r\j) at (\x,0) {};
+      \node[anchor=west, inner xsep=4pt] at (\x,0) {\(u_i(b_{\j})\)};
+      \node (b\j) at (\x,-1.31) {\(b_{\j}\in W_i^\times\)};
+      \draw[apn arrow] (b\j.north) -- (r\j.south);
+    }
+
+    \draw[apn boundary] (2.69,.98) ellipse [x radius=1.16, y radius=.53];
+    \node at (2.69,1.23) {\(R_c^\times\)};
+    \foreach \x in {2.34,2.69,3.04} {
+      \node[apn point] at (\x,.80) {};
+    }
+    \node at (2.69,1.78) {\(c\notin W_i\)};
+  \end{tikzpicture}%
+}
+
+\newcommand{\APNBlockFigure}{%
+  \begin{tikzpicture}[font=\small]
+    \fill[black!10] (-4.54,-.06) rectangle (-3.13,.83);
+    \fill[black!10] (-3.13,-.95) rectangle (-1.72,-.06);
+    \draw[apn incidence] (-4.54,-.06) -- (-1.72,-.06);
+    \draw[apn incidence] (-3.13,-.95) -- (-3.13,.83);
+    \draw[apn boundary] (-4.54,.83) -- (-4.69,.83) -- (-4.69,-.95) -- (-4.54,-.95);
+    \draw[apn boundary] (-1.72,.83) -- (-1.57,.83) -- (-1.57,-.95) -- (-1.72,-.95);
+    \node at (-3.835,.38) {\(A_1(b)\)};
+    \node at (-2.425,.38) {\(C(b)\)};
+    \node at (-3.835,-.51) {\(C(b)^t\)};
+    \node at (-2.425,-.51) {\(A_2(b)\)};
+    \node at (-3.835,1.12) {\(U_1\)};
+    \node at (-2.425,1.12) {\(U_2\)};
+    \node at (-5.04,.38) {\(U_1\)};
+    \node at (-5.04,-.51) {\(U_2\)};
+    \node at (-3.13,-1.31) {\(B_b\)};
+
+    \draw[apn arrow] (-1.24,-.06) -- (.24,-.06);
+    \node at (-.50,.27) {\(A_i|_{W_i}\)};
+    \node[anchor=west, inner sep=0pt] at (.54,-.06) {%
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & \(A_1(W_1)\) & \(A_2(W_2)\)\\
+        \midrule
+        Branch 1 & \(0\) & \(0\)\\
+        Branch 2 & \(\Alt_3\) type & \(0\)\\
+        Branch 3 & \(\Alt_3\) type & \(\Alt_3\) type\\
+        \bottomrule
+      \end{tabular}%
+    };
+  \end{tikzpicture}%
+}
+
+% The point labels are their binary values in a basis of a three-space.
+% Straight lines carry six triples, and the incircle carries {3,5,6}.
+\newcommand{\APNFanoGeometry}{%
+  \coordinate (p1) at (-1.43,0);
+  \coordinate (p2) at (1.43,0);
+  \coordinate (p3) at (0,0);
+  \coordinate (p4) at (0,2.476833);
+  \coordinate (p5) at (-.715,1.2384165);
+  \coordinate (p6) at (.715,1.2384165);
+  \coordinate (p7) at (0,.825611);
+  \draw[apn incidence] (p1) -- (p2) -- (p4) -- cycle;
+  \draw[apn incidence] (p1) -- (p6) (p2) -- (p5) (p3) -- (p4);
+  \draw[apn incidence] (p7) circle [radius=.825611];
+}
+
+\newcommand{\APNFanoWeights}[1]{%
+  \foreach \i/\weight in {#1} {
+    \ifnum\weight>11\relax
+      \node[apn heavy point] at (p\i) {\weight};
+    \else
+      \node[apn weight] at (p\i) {\weight};
+    \fi
+  }%
+}
+
+\newcommand{\APNWeightedFanoFigure}{%
+  \begin{tikzpicture}[font=\small]
+    \begin{scope}[xshift=-4.22cm]
+      \APNFanoGeometry
+      \draw[apn heavy line] (p1) -- (p2);
+      \APNFanoWeights{1/12,2/12,3/12,4/12,5/10,6/10,7/12}
+      \node[align=center] at (0,-.87) {(i) Heavy line\\and off-line heavy point};
+    \end{scope}
+    \begin{scope}
+      \APNFanoGeometry
+      \APNFanoWeights{1/12,2/12,3/10,4/14,5/10,6/10,7/12}
+      \node[align=center] at (0,-.87) {(ii) Basis at the vertices\\with weights \(14,12,12\)};
+    \end{scope}
+    \begin{scope}[xshift=4.22cm]
+      \APNFanoGeometry
+      \draw[apn heavy line] (p1) -- (p2);
+      \APNFanoWeights{1/14,2/14,3/12,4/10,5/10,6/10,7/10}
+      \node[align=center] at (0,-.87) {(iii) Heavy line with\\two points of weight \(14\)};
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\APNPlaneExtensionFigure}{%
+  \begin{tikzpicture}[font=\small]
+    \begin{scope}[xshift=-3.76cm]
+      \APNFanoGeometry
+      \foreach \i/\word in {1/100,2/010,3/110,4/001,5/101,6/011,7/111} {
+        \node[apn code] at (p\i) {\word};
+      }
+      \node at (0,-.68) {\(H^\times\) \quad (7 indices)};
+    \end{scope}
+
+    \draw[apn arrow] (-1.91,1.12) -- (.52,1.12);
+    \node at (-.70,1.45) {\(h\mapsto g+h\)};
+
+    \begin{scope}[xshift=.93cm]
+      \coordinate (q000) at (0,0);
+      \coordinate (q100) at (2.95,0);
+      \coordinate (q010) at (0,1.64);
+      \coordinate (q110) at (2.95,1.64);
+      \coordinate (q001) at (1.17,.84);
+      \coordinate (q101) at (4.12,.84);
+      \coordinate (q011) at (1.17,2.48);
+      \coordinate (q111) at (4.12,2.48);
+      \draw[apn incidence, dashed] (q001) -- (q000) (q001) -- (q101) (q001) -- (q011);
+      \draw[apn incidence] (q000) -- (q100) -- (q110) -- (q010) -- cycle;
+      \draw[apn incidence] (q011) -- (q111) -- (q101);
+      \draw[apn incidence] (q010) -- (q011) (q100) -- (q101) (q110) -- (q111);
+      \foreach \word in {001,010,011,100,101,110,111} {
+        \node[apn code] at (q\word) {\word};
+      }
+      \node[apn code, fill=black!16, line width=.8pt] at (q000) {000};
+      \node at (2.06,-.68) {\(g+H\) \quad (8 indices)};
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\APNFiveFigure}{%
+  \begin{tikzpicture}[font=\small,
+      apn box/.style={apn boundary, rounded corners=2pt, minimum width=2.55cm,
+                      minimum height=1.02cm, align=center, inner sep=2pt}]
+    % (a) The star space and its radical bijection.
+    \begin{scope}[xshift=-4.0cm]
+      \node at (-1.75,1.55) {\(V_B^\times\)};
+      \node at (1.75,1.55) {\(U_1^\times\)};
+      \node[apn box] (r2) at (-1.75,.62) {rank-two\\hyperplane, \(15\)};
+      \node[apn box] (r4) at (-1.75,-.72) {rank-four\\coset, \(16\)};
+      \node[apn box] (k0) at (1.75,.62) {\(\ker\epsilon_0\setminus\{0\}\)\\\(15\) vectors};
+      \node[apn box, fill=black!10] (k1) at (1.75,-.72) {\(\epsilon_0=1\)\\\(16\) vectors};
+      \draw[apn arrow] (r2) -- (k0);
+      \draw[apn arrow] (r4) -- (k1);
+      \node at (0,-1.75) {\(\lvert\Stab(V_B)\rvert=720\cdot16=11{,}520\)};
+      \node at (0,-2.55) {(a) The star space};
+    \end{scope}
+    % (b) The profile (5,5,2).
+    \begin{scope}[xshift=3.3cm]
+      \draw[apn boundary] (-.86,.72) ellipse [x radius=1.42, y radius=.62];
+      \draw[apn boundary] (.86,.72) ellipse [x radius=1.42, y radius=.62];
+      \draw[apn boundary] (-.86,-1.0) ellipse [x radius=1.42, y radius=.62];
+      \draw[apn boundary] (.86,-1.0) ellipse [x radius=1.42, y radius=.62];
+      \node at (-1.62,.72) {\(W_1^\times\)};
+      \node at (1.62,.72) {\(W_2^\times\)};
+      \node at (-1.62,-1.0) {\(U_1^\times\)};
+      \node at (1.62,-1.0) {\(U_2^\times\)};
+      \foreach \x [count=\j] in {-.3,0,.3} {
+        \node[apn selected] (w\j) at (\x,.72) {};
+        \node[apn selected] (u\j) at (\x,-1.0) {};
+        \draw[apn arrow, shorten >=1.5pt, shorten <=1.5pt] (w\j) -- (u\j);
+      }
+      \node at (0,1.55) {\(W_0^\times\)};
+      \node at (0,-1.95) {\(U_0^\times\)};
+      \node[anchor=west, font=\footnotesize] at (.42,-.14) {\(u_1=u_2\), linear};
+      \node at (0,-2.55) {(b) The profile \((5,5,2)\)};
+    \end{scope}
+  \end{tikzpicture}%
+}

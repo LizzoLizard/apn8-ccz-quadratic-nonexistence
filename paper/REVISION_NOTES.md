@@ -1,0 +1,63 @@
+# APN-8 manuscript review notes
+
+The source for this correspondence is `paper/v1.1.0/paper.tex`, the manuscript of release v1.1.0 of *Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions*. Its compiled PDF matches the copy supplied for the rewrite. Section and proposition numbers below refer to *Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions* unless marked “original.” [Archived v1.1.0 release](https://doi.org/10.5281/zenodo.24763912)
+
+## Section-by-section correspondence
+
+| Rewritten location | Original location | Material carried over and developed |
+| --- | --- | --- |
+| Abstract | Abstract | States the theorem, the relation to the Big APN Problem, the five-profile strategy and the scope of computer assistance. Individual counts and implementation details move to the supplement. |
+| §1. Introduction and Figure 1 | §1. Introduction | Uses the Kim construction and the available eight-dimensional catalogues to motivate starting with necessary conditions for a permutation representative. The diagram follows the five profiles through the three groups of exclusions to the main theorem. |
+| §2. Preliminaries | §1 and the opening of §2 | Collects definitions and proves the complementary Walsh-zero criterion by Fourier inversion on the graph marginals. Expresses the Walsh support of a quadratic component in terms of its radical. |
+| §3. Radical partitions and Walsh-zero geometry | §2, including the non-bent bound | Gives the pointwise partition, derives the multiplicity count, and proves radical incidence by restricting a Walsh fiber to the component radical. Figure 2 illustrates the incidence bijection. Includes the degree argument excluding a zero polar form at a nonzero component index. |
+| §4. The five admissible dimension profiles | §2, including the intersection theorem and five-profile corollary | Derives the projection and input-space dimension identities, gives the fiber proof of the dimension-one exclusion, and records the surviving profiles before introducing alternating blocks. |
+| §5. Six-dimensional projections | §3 | Derives the constant-rank-four restriction and the condition on the two mixed columns. States both the classification and the impossibility of a column extension in Proposition 5.1. |
+| §§6.1–6.2. Five-dimensional spaces | Opening arguments of §4 | States the constant-rank census and rank-two hyperplane classification in Proposition 6.1. Explains the shear obstruction and the three-dimensional mixed-column space in the quotient by shears. Figure 3(a) shows how the radical bijection of the star space splits between the rank-two hyperplane and the rank-four coset. |
+| §6.3. Profile (5,5,2) | §4, paragraph on (5,5,2) | Figure 3(b) shows the common matching. Proves linearity on the common two-space and states the matching and disjointness conditions of the finite extension. |
+| §6.4. Profile (5,3,0) | §4, paragraph on (5,3,0) | Treats zero and invertible second restrictions. The zero-restriction classification includes thirteen classes with independent basis preimages and three with collinear preimages. Appendix B lists all sixteen. |
+| §7. The complementary four-dimensional case | First part of §5 | Derives the diagonal-image types from the Pfaffian and the radical bijections. Figure 4 locates the two images in the alternating block decomposition and shows the three branches of Proposition 7.1. |
+| §8. First component space | §5, “Exact Classification of the First Half,” and related rank and symmetry paragraphs | Treats the common-right-radical obstruction, the Walsh obstruction to a linear radical bijection, and the normalized symmetric column space. The main text uses mathematical indices for the representatives. |
+| §9. Projective incidence and covering constraints | §5, projective covering and parity arguments | Proves the corrected coset-weight identity, Pfaffian parity, hyperplane averaging, Fano-plane alternatives and the axis-dependent bounds. Figure 5 illustrates the three alternatives with hypothetical weights of total 80. |
+| §§10.1–10.2. Branches 1 and 2 | §5, filter and symmetry arguments and exhaustion table | Describes the configuration space and completion test. Figure 6 shows the seven indices of a plane and the eight translated indices determined by a fourth generator. The Branch 2 proposition explicitly includes the first-side rank-four search. |
+| §10.3. Branch 3 | §5, baseline Branch 3 and the rank-four and relaxed Pass-1 remark | Separates the baseline, the rank-four family and the relaxed projection family. Gives the necessary derivative test and explains why a rank-four component can be placed on the first side. |
+| §§10.4 and 11. Coverage and proof | §5, final table and concluding argument | Replaces the execution summary with a mathematical coverage table and a short assembly of the contradiction. |
+| §12. Discussion and AI disclosure | §1 and Acknowledgments | Explains how the local radical incidences and global radical count constrain the same configuration. Identifies the higher-dimensional projection bound and the restrictions specific to dimension eight. Preserves the original Gemini disclosure and states Codex’s role in the rewrite. |
+| Appendix A. Mathematical enumeration procedures | Enumeration arguments in §§3–5 | Specifies parameters, rejection conditions, extension order, soundness of the necessary tests and completeness of the enumerations. |
+| Appendix B. Symmetry and representatives | Representative and symmetry material in §§3–5 and the release tables | Records coordinate conventions, representative constructions, equivalence actions, stabilizers and orbit accounting. |
+| Appendix C and Computational Verification Supplement | §6 and the archived logs | Maps computational propositions to evidence and consolidates implementation identifiers, counts, runtimes, checksums, replay commands, cross-checks and their scope. |
+| Appendix D. Scope of Lean | §6 and `lean/` | Maps the rewritten mathematics to declarations and identifies the five external exclusion hypotheses of the reduced master theorem. |
+
+## Dependency map for Theorem 1.1
+
+1. The graph criterion (Lemma 2.1) gives complementary Walsh-zero spaces. The APN derivative rank gives the radical partition (Lemma 3.1) and the component budget. Restricting the Walsh fibers gives the radical-incidence bijections (Lemma 3.2).
+2. Complementarity, the budget and the dimension-one exclusion (Lemma 4.1) leave five profiles.
+
+   | Profiles | Structural reduction | External classification or exclusion |
+   | --- | --- | --- |
+   | (6,2,0), (6,4,2) | Constant-rank-four six-space, with two columns selecting distinct points of its two-dimensional radicals | Proposition 5.1, including both radical multiplicity patterns |
+   | (5,5,2) | Rank-four-only obstruction, canonical rank-two hyperplane, six mixed-column classes and a linear matching on the common two-space | Propositions 6.1–6.3 |
+   | (5,3,0) | Same first-space reduction, with the zero and invertible cases for the second restriction | Propositions 6.1, 6.2 and 6.4, including all three collinear-preimage classes |
+   | (4,4,0) | Pfaffian diagonal-image classification (Proposition 7.1), mixed-tensor constraints and projective covering (Lemmas 9.1–9.2 and §9.3) | Propositions 8.2 and 8.3 for the representative lists, followed by Propositions 10.1 and 10.2 for exclusion |
+3. In (4,4,0), Branch 1 uses all ten surviving representatives, including the linear class which is also excluded by Lemma 8.1. Branch 2 includes a first-side rank-four component and the all-rank-six alternative. Branch 3 includes rank four on either side, the rank-six case with the stronger projection condition, and rank six with the relaxed projection condition.
+4. The mathematical proof closes in §11. The Lean comparator certifies the supplied finite identities and implications listed in Appendix D and a contradiction on an encoded reduced candidate given the five external exclusions. Its master theorem receives the candidate’s dimensions and image types as data.
+
+## Clarifications resolved from the archive and workspace
+
+| Point | Finding | Change in the rewrite |
+| --- | --- | --- |
+| The summands 12, 30, 60, 240, 240, 248 in `Challenge.lean` | They count nothing. The development transcript of 2026-12-01 shows the tuple first appearing when `Challenge.lean` was written. `Solution.lean` closes the clause with the orbit-size theorem `tier3_caseB_count_868_and_stab_orbits_830`, whose list is 20, 120, 120, 120, 360, 90. That proof typechecks only because both sides are closed numerals that reduce to 830. Verifier 04, `logs/04_profile_552_exhaust.log` and `Profile552Elimination.lean` all give 20, 120, 120, 120, 360, 90. | Appendix D cites the orbit theorem in `Profile552Elimination.lean` and no longer mentions the Challenge tuple. The clause now reads `20 + 120 + 120 + 120 + 360 + 90 = 830` in both files in the release working copy. `check_comparator.sh` passes all 12 theorems under Lean 4.15.0, and `SHA256SUMS.txt` is updated. This change is not yet committed or released. |
+| The 67,680/67,680 PG(1,4) positive control | The source is `tier3_alt3f4_kill_probe.py` in the development workspace. It is an exhaustive Python enumeration on PG(1,4) = F_4^2. Rerun on 2026-12-03, it gives 67,680 non-monochromatic and 2,688 monochromatic pairs (B1, B2). It is a separate program and does not invoke `02`/`03`. `03_dim6_exhaust_alt3.c` is byte-identical to the workspace `alt3_generic_exhaust.c`. | Supplement §2 states what the count is and cites `controls/tier3_alt3f4_kill_probe.py` with its log. |
+| The (5,5,2) positive control in verifier 04's header | Verifier 04 does not implement its header's Step 2. The control is the separate program `tier3_552_posctrl_autopsy.c`, which shares the kernel and linear-system routines. Rerun against the released `case_b_830.h`, it finds 12,080 and 6,528 self-disjoint second-side blocks without the first-side kernel condition, and 0 with it. | Supplement §2 describes the control and cites `controls/tier3_552_posctrl_autopsy.c` with its log. |
+| The CPU/A100 cross-check for the first Alt3 template | No complete CPU run of Branch 3 Alt3[0] exists. The CPU log from released verifier `08` (Apple M5, 10 threads) covers orbits 0 to 120, at about 0.01 orbits per second. A T4 run of `09` covers orbits 0 to 375. `controls/compare_alt3_0_checkpoints.py` confirms that every cumulative counter agrees with `branch3_a100_COMPLETE.log` at all shared checkpoints: 2 for the CPU (orbits 50 and 100) and 15 for the T4. The Branch 1 cross-check is the full `C^(1)` CPU/T4 match in `06f`. | Supplement §4 states the scope of both cross-checks. A full CPU run of Alt3[0] would take roughly a day on the M5. |
+
+The `controls/` folder holds these programs, their logs, a README and `SHA256SUMS`.
+
+## Verification performed for the rewrite
+
+The source archive’s manifest validated all 400 entries. The Lean 4.15.0 comparator was replayed, along with selected C classifications, the Kim positive control, the bijection census and both five-dimensional extension exclusions. The (5,3,0) replay included the additional program for the three collinear-preimage classes. The companion script `audit_alt3_orbits.py` independently enumerates all 448 normalized spaces in Proposition 8.3 and reproduces the nine quotient-action orbits and the disjoint four-orbit cover under the full action. The Branch 3 coverage check verified all 283 archived shard intervals, with every index in the four classes included once. The large CPU and CUDA production exclusions were checked against the archived evidence and coverage records. The PG(1,4) and (5,5,2) controls were rerun, and the Alt3[0] CPU, T4 and A100 counters were compared (see `controls/`).
+
+The companion script `audit_case_b_830.py` independently enumerates all 788,035 three-spaces in the nine-dimensional quotient of Proposition 6.2. It recovers the 830 admissible spaces and checks exact equality with the released list after reduction modulo the shear space. The supplement gives the replay command and the SHA-256 digest of the bundled v1.1.0 reference header.
+
+The source bundle builds `manuscript.tex` and `computational-verification.tex` with Tectonic. Run `tectonic manuscript.tex` and `tectonic computational-verification.tex` from the extracted directory. The computations supporting the paper are replayed separately from the original v1.1.0 archive as described in the supplement.
+
+The distribution archive contains the compiled manuscript and its Computational Verification Supplement as companion PDFs.

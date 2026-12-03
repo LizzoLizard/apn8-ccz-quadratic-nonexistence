@@ -21,7 +21,7 @@ sources:
     authors: ["Daniel Ayomide Shittu"]
     id: "https://doi.org/10.5281/zenodo.24730440"
     type: "original-proof"
-    location: "paper/paper.tex"
+    location: "paper/manuscript.tex"
     relationship: "formalizes"
     note: "Same author as the formalization. Structural reductions and covering bounds are proved unconditionally in Lean 4; the 5 finite orbit exhaustions are C/CUDA and are NOT checked by Lean."
     author_endorsement: "participated"
@@ -119,7 +119,7 @@ fidelity:
     exhaustion hypotheses (noDim6, noProfile552, noProfile530, noProfile440Branch12,
     noProfile440Branch3) on an admissible CCZ-quadratic candidate record. The link from a
     concrete CCZ-equivalent permutation P : F_2^8 -> F_2^8 to its complementary Walsh-zero
-    flat profile and the 5 finite orbit exhaustions are established in paper/paper.tex and
+    flat profile and the 5 finite orbit exhaustions are established in paper/manuscript.tex and
     verify_c/ rather than inside Lean.
 
 review:

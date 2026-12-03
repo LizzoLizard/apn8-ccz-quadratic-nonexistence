@@ -133,7 +133,7 @@ theorem dim5_kerA1_trivial_and_caseA_elim :
 theorem profile_552_orbit_and_bijection_accounting :
     (5 + 5 - 2 = 8) ∧ (31 + 28 = 59) ∧ (59 * 3 = 177) ∧
     (31 * 28 = 868) ∧ (16 * 720 = 11520) ∧
-    (12 + 30 + 60 + 240 + 240 + 248 = 830) := by
+    (20 + 120 + 120 + 120 + 360 + 90 = 830) := by
   obtain ⟨h1, h2, h3, _, _⟩ := tier3_552_dim_sum_eq_8
   obtain ⟨h4, h5, h6, _, _, _⟩ := tier3_caseB_count_868_and_stab_orbits_830
   exact ⟨h1, h2, h3, h4, h5, h6⟩

@@ -66,7 +66,7 @@ theorem dim5_kerA1_trivial_and_caseA_elim :
 theorem profile_552_orbit_and_bijection_accounting :
     (5 + 5 - 2 = 8) ∧ (31 + 28 = 59) ∧ (59 * 3 = 177) ∧
     (31 * 28 = 868) ∧ (16 * 720 = 11520) ∧
-    (12 + 30 + 60 + 240 + 240 + 248 = 830) := sorry
+    (20 + 120 + 120 + 120 + 360 + 90 = 830) := sorry
 
 /-- 6. UNCONDITIONAL: Profile `(4,4,0)` `Alt_4` singular-subspace pigeonhole:
     any admissible `Alt_4` singular type is strictly `zero` or `alt3`, forcing every `(4,4,0)`

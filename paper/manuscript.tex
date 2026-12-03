@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\usepackage{capt-of}
+\usepackage{tikz}
+\input{figures}
+\hypersetup{pdftitle={Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions},pdfauthor={Daniel Ayomide Shittu}}
+\title{Nonexistence of 8-Bit APN Permutations\\CCZ-Equivalent to Quadratic Functions}
+\author{Daniel Ayomide Shittu\\Rowan University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Whether an almost perfect nonlinear permutation exists on the binary vector space of dimension eight remains open. The construction of an APN permutation in dimension six from the quadratic Kim function motivates the study of permutations with quadratic representatives under CCZ-equivalence.
+
+We prove that no quadratic APN function in dimension eight is CCZ-equivalent to a permutation. The radicals of the quadratic components partition the nonzero input vectors. Incidences between those radicals and the projections of two complementary Walsh-zero subspaces restrict the problem to five dimension profiles. Four are excluded by classifications of alternating matrix spaces and their extensions. The remaining profile is resolved by combining the geometry of the Pfaffian with projective incidence bounds.
+
+The proof combines mathematical reductions with exhaustive computations in exact arithmetic. Lean~4 checks selected finite and arithmetic steps in the structural argument. The classifications and exclusions are established by separate verification programs.
+\end{abstract}
+
+\section{Introduction}
+Almost perfect nonlinear (APN) functions attain the smallest possible differential uniformity for maps between binary vector spaces of the same dimension. When a substitution must be invertible, this bound makes APN permutations natural candidates for resistance to differential cryptanalysis. Dimension six is the only positive even dimension in which an APN permutation is currently known \cite{Bellini2800}. In even dimension, a quadratic APN function cannot itself be a permutation \cite{SZZ94}. Browning, Dillon, McQuistan and Wolfe obtained the six-dimensional example by applying CCZ-equivalence to the quadratic Kim function \cite{BDMW10}. This construction suggests looking for quadratic representatives of permutation classes in dimension eight.
+
+Walsh-zero spaces provide a geometric test for the presence of a permutation in a given CCZ-class \cite{CP19,Bellini2800}. Extensive computations have also produced millions of inequivalent quadratic APN functions on eight variables \cite{Millions,Bellini3106}. Bellini reports \(5{,}813{,}648\) known EA classes and no known class with a CCZ-equivalent permutation \cite{Bellini3106}. Sampling can establish the existence of classes, but a class with a small sampling probability can escape a finite catalogue. We start from the geometry that any hypothetical permutation representative would require and classify the alternating forms compatible with that geometry.
+
+\begin{theorem}\label{thm:main}
+No quadratic APN function \(F:\F^8\to\F^8\) is CCZ-equivalent to a permutation.
+\end{theorem}
+
+The existence of an arbitrary eight-dimensional APN permutation remains the corresponding open case of the Big APN Problem. The theorem shows that every such permutation would belong to a CCZ-class containing no quadratic function.
+
+The proof starts from two consequences of the hypotheses. A permutation representative gives complementary Walsh-zero spaces, and the APN condition forces each nonzero input direction into a unique component radical. Together they turn the projections of the Walsh-zero spaces into matchings between component indices and input directions. There are only five possible dimension profiles for these matchings. Figure~\ref{fig:proof} shows where each profile is excluded. In the four-dimensional case a bound on the distribution of radical dimensions forces a projective plane that can serve as the starting point for the final extension search.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[
+  proof node/.style={draw, align=center, inner xsep=5pt, inner ysep=4pt, font=\footnotesize},
+  profile/.style={proof node, text width=3.86cm, minimum height=2.18cm},
+  flow/.style={->, thick}
+]
+  \node[proof node] (input) at (0,0) {Complementary Walsh-zero spaces and APN radical incidences\\
+    Sections~\ref{sec:prelim}--\ref{sec:rad}};
+  \node[proof node] (profiles) at (0,-1.18) {Five admissible dimension profiles\\Section~\ref{sec:profiles}};
+  \node[profile] (six) at (-4.44,-3.3) {\mbox{\boldmath\(d_1=6\)}\\
+    \((6,2,0),(6,4,2)\)\\
+    Constant-rank spaces and mixed columns\\
+    External exclusion\\Section~\ref{sec:six}};
+  \node[profile] (five) at (0,-3.3) {\mbox{\boldmath\(d_1=5\)}\\
+    \((5,5,2),(5,3,0)\)\\
+    Radical matchings and their extensions\\
+    External exclusions\\Section~\ref{sec:five}};
+  \node[profile] (four) at (4.44,-3.3) {\mbox{\boldmath\(d_1=4\)}\\
+    \((4,4,0)\)\\
+    Three Pfaffian cases and projective covering\\
+    External exclusions\\Section~\ref{sec:search}};
+  \node[proof node] (theorem) at (0,-5.43) {All profiles excluded\\Theorem~\ref{thm:main}, Section~\ref{sec:proof}};
+  \draw[flow] (input) -- (profiles);
+  \draw[thick] (profiles.south) -- (0,-1.88) coordinate (split);
+  \draw[flow] (split) -- (five.north);
+  \draw[flow] (split) -| (six.north);
+  \draw[flow] (split) -| (four.north);
+  \coordinate (join) at (0,-4.72);
+  \draw[thick] (six.south) |- (join) -| (four.south);
+  \draw[thick] (five.south) -- (join);
+  \draw[flow] (join) -- (theorem.north);
+\end{tikzpicture}
+\captionof{figure}{Proof dependencies. Sections~\ref{sec:four}--\ref{sec:inc} reduce the complementary four-dimensional profile to the extension problems in Section~\ref{sec:search}. The external exclusions use exact finite computations.}
+\label{fig:proof}
+\end{minipage}
+\end{center}
+
+\section{Preliminaries}\label{sec:prelim}
+Put \(V=\F^n\), identify the input and output duals with coordinate copies using the usual pairing, and write \(X\nz=X\setminus\{0\}\) for a vector space \(X\). A map \(F:V\to V\) is APN if each equation \(F(x+a)+F(x)=c\) with \(a\ne0\) has at most two solutions. The solutions occur in pairs \(x,x+a\), explaining the lower bound of two. We say \(F\) is quadratic if its coordinates have algebraic degree at most two. For an output covector \(b\), set \(q_b(x)=b\cdot(F(x)+F(0))\) and write
+\[
+ B_b(x,y)=q_b(x+y)+q_b(x)+q_b(y),\qquad R_b=\rad B_b .
+\]
+The form \(B_b\) is alternating and depends linearly on \(b\). We write \(\Alt(X)\) for the alternating forms on \(X\), and \(\Alt_m(\F)\) for their matrices in dimension \(m\). Alternating forms have even rank by splitting off nonsingular alternating planes. In even dimension they are nonsingular exactly when their Pfaffian is \(1\) over \(\F\), since the determinant is the square of the Pfaffian.
+
+The Walsh transform and its enlarged zero set are
+\[
+ W_F(a,b)=\sum_{x\in V}(-1)^{a(x)+b\cdot F(x)},\qquad
+ \mathcal Z_F=\{(a,b):W_F(a,b)=0\}\cup\{(0,0)\}.
+\]
+On \(R_b\) the restriction of \(q_b\) is linear. Squaring the sum and changing variables from \(x,y\) to \(x,x+y\) gives
+\[
+ W_F(a,b)^2=2^n\sum_{r\in R_b}(-1)^{a(r)+q_b(r)}.
+\]
+Thus the Walsh support of a component is the affine space of \(a\) restricting to \(q_b|_{R_b}\). A component is bent exactly when \(R_b=0\).
+
+Two functions are CCZ-equivalent if an affine permutation of \(V\oplus V\) carries one graph to the other \cite{CCZ,BCL}. The following criterion is expressed in dual coordinates \cite{CP19,Bellini2800}.
+\begin{lemma}[Complementary Walsh-zero spaces]\label{lem:criterion}
+A function \(F:V\to V\) is CCZ-equivalent to a permutation if and only if \(\mathcal Z_F\) contains complementary \(n\)-dimensional subspaces.
+\end{lemma}
+\begin{proof}
+For a graph of a permutation each coordinate projection is bijective. Equivalently, all its nontrivial Fourier coefficients on the two coordinate dual spaces vanish. An affine change of graph coordinates pulls back the two spaces by an invertible linear map, while a translation changes only the Fourier signs. Conversely choose coordinate dual bases from the two complementary spaces. Fourier inversion makes both graph marginals constant, hence each projection takes each value once. The resulting set is the graph of a permutation.
+\end{proof}
+
+\section{Radical partitions and Walsh-zero geometry}\label{sec:rad}
+\begin{lemma}[Radical partition]\label{lem:partition}
+For quadratic APN \(F\) and each \(x\in V\nz\), there is exactly one \(b\ne0\) with \(x\in R_b\).
+\end{lemma}
+\begin{proof}
+The linear part of \(y\mapsto F(x+y)+F(y)\) has kernel \(\langle x\rangle\) by the APN bound. Its image is a hyperplane, with unique nonzero annihilator \(\beta_x\). Equivalently \(b\mapsto B_b(x,\cdot)\) has kernel \(\{0,\beta_x\}\).
+\end{proof}
+
+In dimension eight a nonzero component cannot have \(B_b=0\). Indeed, its radical would cover every direction, so all other nonzero forms would be nonsingular by Lemma~\ref{lem:partition}. On a seven-dimensional complement of \(\langle b\rangle\), the degree-four polynomial \(\Pf(B_c)\) would be \(1\) at all \(127\) nonzero points and zero at the origin. A polynomial of degree below seven has even sum on a binary seven-space, a contradiction. Hence, if \(n_k\) counts the components with \(\dim R_b=2k\), \(1\le k\le3\), the partition gives
+\begin{equation}\label{eq:budget}
+ 3n_1+15n_2+63n_3=255,\qquad n_1+5n_2+21n_3=85 .
+\end{equation}
+There are at most \(85\) non-bent nonzero components and at least \(170\) bent components.
+
+Let \(Z_1,Z_2\) be complementary spaces from Lemma~\ref{lem:criterion}. Write \(W_i=\pi_2 Z_i\), \(K_i=\{a:(a,0)\in Z_i\}\), and \(U_i=K_i^\perp\). Thus \(W_i\) consists of component indices, and \(U_i\) consists of input vectors that annihilate the directions in the corresponding Walsh fibers. If \(b\in W_i\), that fiber is \(a_i+K_i\) for any lift \((a_i,b)\in Z_i\).
+
+\begin{lemma}[Radical incidence]\label{lem:incident}
+For \(b\ne0\), \(\dim(R_b\cap U_i)=1\) if \(b\in W_i\) and is zero otherwise. The unique nonzero radical vectors in \(U_i\) give a bijection \(u_i:W_i\nz\to U_i\nz\).
+\end{lemma}
+\begin{proof}
+For \(b\in W_i\nz\), let \(\rho_b:V^*\to R_b^*\) be restriction to the radical. A point in the fiber \(a_i+K_i\) has nonzero Walsh coefficient precisely when its restriction equals \(q_b|_{R_b}\). The entire fiber therefore consists of zeros precisely when
+\[
+ \rho_b(a_i)+q_b|_{R_b}\notin \rho_b(K_i).
+\]
+The annihilator of \(\rho_b(K_i)\) in \(R_b\) is \(R_b\cap U_i\). Consequently some \(r\in R_b\cap U_i\) satisfies \(a_i(r)+q_b(r)=1\), so \(r\ne0\).
+
+Thus every nonzero index in \(W_i\) requires at least one nonzero direction in \(U_i\). The radical partition ensures that two indices cannot use the same direction. Since \(\dim U_i=\dim W_i\), all the directions are used and each \(b\in W_i\nz\) uses exactly one. Any \(b\notin W_i\) must miss \(U_i\nz\) for the same reason.
+\end{proof}
+
+The two matchings come from the same partition. A nonzero direction \(x\) in both input spaces has its unique component index \(\beta_x\) in both projections. Two constraints follow. Distinct components have disjoint punctured radicals, and membership of a component index in \(W_i\) determines whether its radical meets \(U_i\) in a line. Figure~\ref{fig:radical-incidence} illustrates this incidence for one projection.
+
+\begin{figure}[!htbp]
+\centering
+\APNRadicalFigure
+\caption{Schematic of Lemma~\ref{lem:incident}. The punctured radicals \(R_b^\times\) partition \(V^\times\). The shaded band represents \(U_i^\times\). Each displayed \(b_j\in W_i^\times\) is matched to its unique incident direction \(u_i(b_j)\). The radical for the displayed \(c\notin W_i\) misses the band. The drawing shows selected incidences and additional schematic points.}
+\label{fig:radical-incidence}
+\end{figure}
+
+\section{The five admissible dimension profiles}\label{sec:profiles}
+Let \(d_i=\dim W_i\) with \(d_1\ge d_2\), and let \(d_\cap=\dim(W_1\cap W_2)\). Projection gives \(W_1+W_2=V^*\), and \(K_1\cap K_2=0\) by complementarity. Consequently
+\begin{equation}\label{eq:dims}
+ d_\cap=d_1+d_2-n=\dim(U_1\cap U_2).
+\end{equation}
+
+\begin{lemma}\label{lem:intersection}
+In every even dimension the intersection \(W_1\cap W_2\) cannot have dimension one.
+\end{lemma}
+\begin{proof}
+If \(W_1\cap W_2=\langle b\rangle\) and \(U_1\cap U_2=\langle x\rangle\), Lemmas~\ref{lem:partition} and~\ref{lem:incident} give \(x=u_1(b)=u_2(b)\). Both Walsh fibers impose \(a_i(x)+q_b(x)=1\). Thus \(a_1+a_2\) annihilates \(x\) and belongs to \(K_1+K_2\). The two fibers meet, producing a common vector of \(Z_1,Z_2\) over \(b\ne0\).
+\end{proof}
+
+By Lemma~\ref{lem:incident} every \(b\in(W_1\cup W_2)\nz\) has a nonzero radical, so it is non-bent. Equation~\eqref{eq:budget} therefore bounds \(2^{d_1}+2^{d_2}-2^{d_\cap}-1\) by \(85\), so \(4\le d_1\le6\). The table applies \eqref{eq:dims}, the budget and Lemma~\ref{lem:intersection}.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+\(d_1\)&\(d_2\) from dimensions&\(d_2\) excluded&profiles retained\\
+\midrule
+6&\(2,3,4,5,6\)&\(3\) (intersection), \(5,6\) (budget)&\((6,2,0),(6,4,2)\)\\
+5&\(3,4,5\)&\(4\) (intersection)&\((5,3,0),(5,5,2)\)\\
+4&\(4\)& &\((4,4,0)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each profile split \(V=U_1\oplus T\), taking \(T=U_2\) when \(d_\cap=0\). Write
+\begin{equation}\label{eq:blocks}
+ B_b=\begin{pmatrix}A_1(b)&C(b)\\ C(b)^t&A_2(b)\end{pmatrix}.
+\end{equation}
+All blocks depend linearly on \(b\). In particular \(R_b\cap U_1=\ker A_1(b)\cap\ker C(b)^t\). An analogous formula holds with respect to \(U_2\) in any splitting with \(U_2\) as a summand. These identities turn each profile into a condition on linear spaces of alternating forms.
+
+\section{Exclusion of six-dimensional projections}\label{sec:six}
+If \(d_1=6\), then for \(b\in W_1\nz\) the restriction \(C(b)^t:\ker A_1(b)\to T^*\) has kernel dimension one. Since \(\dim T=2\) and \(\dim\ker A_1(b)\) is even, the latter dimension is exactly two. Thus \(A_1(W_1)\) is a six-dimensional space of constant nonzero rank four. Splitting off a nonsingular four-space in \(U_1\) leaves an alternating form on \(\ker A_1(b)\oplus T\). Its mixed block has rank one and its radical contains a line in \(U_1\). Its even rank is therefore two, and \(\rk B_b=6\).
+
+Identify \(W_1\) with \(H=A_1(W_1)\). For \(A\in H\nz\), put \(D_A=\ker A\). The two columns of \(C\) define linear maps \(L_1,L_2:H\to U_1^*\). Restricted to \(D_A\), they span a one-dimensional space. Equivalently exactly one of \(L_1,L_2,L_1+L_2\) vanishes there, and the other two define the same nonzero functional. Its kernel in \(D_A\) must select a different nonzero vector for every \(A\). The bottom block in \eqref{eq:blocks} has disappeared from this condition.
+
+\begin{proposition}[Finite classification and extension, dimension six]\label{prop:six}
+Up to congruence, every six-dimensional constant-rank-four space in \(\Alt_6(\F)\) is represented by an extension of one of the seeds in Appendix~\ref{app:reps}. The pairwise-distinct-radical seed has no extension with that property. The repeated-radical seeds give a covering list of eight spaces, two with \(21\) radicals of multiplicity \(3\), and six with \(61\) radicals of multiplicities \(3,1,\ldots,1\). For each space in the list, there are no linear maps \(L_1,L_2\) satisfying the restriction and distinct-vector conditions above.
+\end{proposition}
+
+This is an external finite result. To see why repeated or overlapping radicals are the relevant roots, count \(63\cdot3\) incidences with \(63\) nonzero vectors. If no two radicals coincide, two distinct two-spaces must intersect in a line. For each root the search extends by cosets on which every form has rank four. To test the columns it suffices to work in the quotient of \(\Hom(H,U_1^*)\) by the common kernel of restriction to the \(D_A\). Appendix~\ref{app:alg} and the supplement describe the orbit and quotient computations. Proposition~\ref{prop:six} contradicts Lemma~\ref{lem:incident} for either profile with \(d_1=6\).
+
+\section{Exclusion of five-dimensional projections}\label{sec:five}
+If \(d_1=5\), the map \(C(b)^t\) has rank at most three and \(\dim(R_b\cap U_1)\le1\) for every \(b\ne0\). Hence \(A_1(b)\ne0\) for every such \(b\). The same observation applies to the restriction on \(U_2\) in the profile \((5,5,2)\).
+
+\subsection{Constant-rank-four spaces}
+Let \(H=A_1(W_1)\). An admissible \(H\) has a system of distinct representatives \(u(A)\in(\ker A)\nz\) for its nonzero forms. When all forms have rank four, their radical lines uniquely determine those representatives.
+\begin{proposition}[Finite classification in \(\Alt_5(\F)\)]\label{prop:five}
+Among five-spaces in \(\Alt_5(\F)\), there are \(129{,}024\) of constant nonzero rank four. Their radical lines are distinct. For each such space, the solution space of linear columns \(L:H\to U_1^*\) with \(L(A)(u(A))=0\) for all \(A\ne0\) has dimension five. Of the spaces containing rank-two forms, precisely \(868\) admit distinct radical representatives, and each is congruent to the space in \eqref{eq:star5}.
+\end{proposition}
+This is an external finite classification of five-spaces and linear systems. In the constant-rank case, each \(v\in U_1\) gives a solution \(L_v(A)=A(\cdot,v)\) to the column equations. The map \(v\mapsto L_v\) is injective because the common radical is zero. The nullity statement in Proposition~\ref{prop:five} therefore implies that each of the three mixed columns is of this form, say \(L_{v_j}\) on a basis \(t_j\) of \(T\). Replacing \(t_j\) by \(t_j+v_j\) adds \(A(\cdot,v_j)\) to that column, so all three columns vanish simultaneously on \(W_1\). The new \(A_2:W_1\to\Alt(T)\) has a kernel of dimension at least two because \(\dim\Alt(T)=3\). For each component in that kernel, the whole new complement lies in its radical. Two such nonzero components contradict Lemma~\ref{lem:partition}.
+
+\subsection{Spaces containing rank-two forms}
+In a basis \(e_0,\dots,e_4\) with dual basis \(\epsilon_i\), the canonical space is
+\begin{equation}\label{eq:star5}
+ V_B=\left\langle\epsilon_0\wedge\epsilon_i\ (1\le i\le4),\
+        \epsilon_1\wedge\epsilon_4+\epsilon_2\wedge\epsilon_3\right\rangle.
+\end{equation}
+The first four generators span its rank-two hyperplane. The other coset has rank four, with radical lines meeting the affine hyperplane \(\epsilon_0=1\) once each. The congruence stabilizer of \(V_B\) preserves the common covector factor \(\epsilon_0\) of the rank-two hyperplane and induces the symplectic group of the nondegenerate quotient form on \(\ker\epsilon_0\). It consists of these \(720\) symplectic maps together with the \(16\) choices of the transversal image. Its action on the component parameter \(H\) is induced by congruence. The rank-four radicals take all sixteen vectors with \(\epsilon_0=1\), so the radical bijection sends the fifteen rank-two forms onto \((\ker\epsilon_0)\nz\), as in Figure~\ref{fig:five}(a).
+
+Three columns define a map \(T\to E\), where \(E\) is the space of linear columns satisfying the rank-four radical equations. A shear of \(T\) adds columns from \(E_0=\{A\mapsto A(\cdot,v):v\in U_1\}\), which vanish on the relevant radicals. The map \(T\to E/E_0\) must be injective. Otherwise one could choose a nonzero \(y\in T\), after changing the complement, with \(C(b)y=0\) on \(W_1\). For that input direction, \(b\mapsto B_b(y,\cdot)\) would map \(W_1\) into the two-dimensional annihilator of \(y\) in \(T^*\), since \(C(b)y=0\) and \(A_2(b)\) is alternating. Its kernel on \(W_1\) would then have dimension at least three, so \(y\) would lie in the radicals of at least seven nonzero components. By Lemma~\ref{lem:partition} it lies in exactly one. We may thus classify three-spaces in \(E/E_0\) and choose any lift of a basis. The change of complement preserves \(U_1\); in \((5,5,2)\) we enumerate \(U_2\) in the resulting coordinates.
+
+\begin{proposition}[Finite mixed-block classification]\label{prop:mixed5}
+For \(A_1(W_1)=V_B\), the columns satisfying the rank-four equations and inducing a bijection of punctured \(W_1\) with punctured \(U_1\) span one of \(830\) admissible three-spaces in \(E/E_0\). Under \(\Stab(V_B)\) there are six orbits. A representative construction and orbit sizes are given in Appendix~\ref{app:reps}.
+\end{proposition}
+
+\begin{figure}[!htbp]
+\centering
+\APNFiveFigure
+\caption{The two five-dimensional configurations. (a) In the star space \(V_B\) of \eqref{eq:star5}, each rank-four form has one radical vector with \(\epsilon_0=1\), and the rank-two forms are matched with the nonzero vectors of \(\ker\epsilon_0\). The stabilizer acts on \(\ker\epsilon_0\) by \(\mathrm{Sp}_4(\F)\) and chooses the image of the transversal. (b) In \((5,5,2)\) the two radical bijections agree on the three nonzero indices of \(W_0=W_1\cap W_2\) and map them onto \(U_0=U_1\cap U_2\). The punctured union \((W_1\cup W_2)\nz\) has \(59\) indices.}
+\label{fig:five}
+\end{figure}
+
+\subsection{The profile \texorpdfstring{\((5,5,2)\)}{(5,5,2)}}
+Write \(W_0=W_1\cap W_2\) and \(U_0=U_1\cap U_2\). Each nonzero \(x\in U_0\) has \(\beta_x\in W_0\), by Lemma~\ref{lem:incident}. The two radical bijections therefore agree on \(W_0\) and take its three nonzero vectors bijectively onto \(U_0\nz\). Every bijection on the nonzero vectors of a binary two-space extends linearly, since their sum is zero. Figure~\ref{fig:five}(b) shows this common matching.
+
+\begin{proposition}[Finite extension of two five-spaces]\label{prop:552}
+Fix the first restriction to \(V_B\) with mixed columns from Proposition~\ref{prop:mixed5}. Vary its remaining pure block, the two-space \(W_0\le W_1\), the five-space \(U_2\) meeting \(U_1\) in \(u_1(W_0)\), and a second restriction of type \(V_B\) on \(U_2\) with matching values on \(W_0\). Extend these data linearly on \(W_2\) through all mixed blocks giving its radical bijection and all remaining pure blocks. No choice gives disjoint punctured radicals on \((W_1\cup W_2)\nz\) subject to the required incidence with \(U_2\) and injectivity of restriction to \(U_2\) on all component indices.
+\end{proposition}
+The second restriction has the stated type by Proposition~\ref{prop:five} and the constant-rank obstruction, applied with the two sides interchanged. The finite extension permits all choices of \(U_2\), including complements obtained by adding vectors of \(U_1\) to a fixed transversal. Its linear equations and completeness argument are in Appendix~\ref{app:alg}. It excludes this profile before the components outside \(W_1\cup W_2\) need to be tested.
+
+\subsection{The profile \texorpdfstring{\((5,3,0)\)}{(5,3,0)}}
+Here \(V=U_1\oplus U_2\) and \(V^*=W_1\oplus W_2\). For \(w\in W_2\) write \(P_w=A_1(w)\), \(Q_w=C(w)\) and \(R(w)=A_2(w)\). A nonzero alternating form on \(U_2\) has a radical line with vector given by the linear identification \(\Alt(U_2)\simeq U_2\) in a fixed volume basis. If \(0<\rk R<3\), two distinct nonzero \(w\)'s have the same nonzero \(R(w)\), hence the same required radical vector. Therefore \(R\) is zero or an isomorphism.
+
+For an isomorphism \(R\) we can identify \(W_2\) with \(U_2\) by the radical-vector map. The columns of \(Q_w^t\) are then constrained by \(Q_w w=0\), so each of the five coordinate bilinear forms lies in \(\Alt_3(\F)\). When \(R=0\), the required vector is \(v(w)\), where \(v:W_2\nz\to U_2\nz\) is a bijection. Each coordinate of \(Q_w y\) lies in
+\[
+ E_v=\{L:W_2\to U_2^*\text{ linear}: L(w)(v(w))=0\ \text{for all }w\ne0\}.
+\]
+At each \(w\), evaluation must map \(E_v\) onto the two-dimensional annihilator of \(v(w)\), since \(Q_w\) must have rank two. Reparametrization by \(\GL(W_2)\) gives \(30\) classes, of which \(16\) satisfy the evaluation condition. Thirteen can be normalized by sending the preimages of a fixed output basis to a basis. In the other three those preimages lie on a projective line. Table~\ref{tab:sigma} lists them with the other classes.
+
+For \(x\in U_1\nz\) let \(\mathcal D_x=\{B_b((x,0),\cdot):b\in W_1\}\). This span depends only on the top rows of the first component space. The kernel of \(b\mapsto B_b((x,0),\cdot)\) is \(\langle\beta_x\rangle\subset W_1\). Hence the induced map from the component space modulo \(W_1\) to the input covector space modulo \(\mathcal D_x\) is injective. Taking representatives \(w\in W_2\), we obtain the necessary condition
+\begin{equation}\label{eq:avoid5}
+       (P_w x,Q_w^t x)\notin\mathcal D_x
+       \quad\text{for every }x\in U_1\nz.
+\end{equation}
+A violation would give \(B_{w+b}((x,0),\cdot)=0\) for some \(b\in W_1\), contradicting \(\beta_x\in W_1\).
+
+\begin{proposition}[Finite extension of a five-space and a three-space]\label{prop:530}
+For each of the six mixed-block representatives in Proposition~\ref{prop:mixed5}, no linear \(P:W_2\to\Alt(U_1)\) and admissible \(Q:W_2\to\Hom(U_2,U_1^*)\) satisfy \eqref{eq:avoid5}. The finite test includes the linear radical-vector family for invertible \(R\) and all sixteen evaluation-admissible families for \(R=0\), including the three with collinear preimages.
+\end{proposition}
+Only the kernel-vector equations and \eqref{eq:avoid5} need be imposed in the enumeration. In particular, the independent pure block \(A_2|_{W_1}\) plays no role in this exclusion.
+
+\section{The complementary four-dimensional case}\label{sec:four}
+In the remaining profile \(U_1\oplus U_2=V\) and \(W_1\oplus W_2=V^*\), with all four summands of dimension four. The images of \(A_i|_{W_i}\) consist of singular forms, because each corresponding radical meets \(U_i\) in a line. In dimension four the Pfaffian is the quadratic form
+\[
+ \Pf(A)=a_{01}a_{23}+a_{02}a_{13}+a_{03}a_{12}.
+\]
+Its polar form pairs three complementary coordinate pairs and is nondegenerate. A singular linear space is totally isotropic for the polar form, hence has dimension at most three.
+
+A rank-two form is a decomposable bivector of covectors. Two independent such forms can have a singular sum only if their two-dimensional covector supports meet in a line. To see the resulting classification, fix two distinct supports \(L_1,L_2\), let \(D=L_1\cap L_2\), and put \(H=L_1+L_2\). Any further support meeting both either contains \(D\) or lies in \(H\). If a support does not contain \(D\), it lies in \(H\) and cannot meet any plane through \(D\) outside \(H\). Thus all supports have a common covector line, or all lie in the same three-space of covectors. In dimension two both descriptions are possible. In dimension three the second description gives the space of all forms on a three-dimensional quotient, pulled back along \(U_i\to U_i/\langle r\rangle\). We call this the \(\Alt_3\) type, with common radical line \(\langle r\rangle\).
+
+\begin{proposition}[Diagonal images]\label{prop:split}
+Each image \(A_i(W_i)\) is zero or of \(\Alt_3\) type. After interchanging indices if needed, the two images give exactly the following three possibilities:
+\[
+ (0,0),\qquad (\Alt_3,0),\qquad (\Alt_3,\Alt_3).
+\]
+We call these Branches \(1,2,3\), respectively.
+\end{proposition}
+\begin{proof}
+If the image has dimension one, the eight components with nonzero image have their \(u_i(b)\) in a single radical two-space, with only three available vectors. If the image has dimension two or is a three-space of forms sharing a covector factor, all nonzero forms have radical in the hyperplane annihilating that factor. The numbers of components with nonzero image are \(12\) and \(14\), respectively, and only seven vectors are available. Lemma~\ref{lem:incident} excludes these three types.
+\end{proof}
+Figure~\ref{fig:diagonal-branches} locates the diagonal images in the block decomposition. The companion finite check enumerates all linear maps to \(\Alt_4(\F)\) and tests the distinct-representative condition. It gives the same split.
+
+\begin{figure}[!htbp]
+\centering
+\APNBlockFigure
+\caption{Schematic of the block decomposition in the complementary four-dimensional profile. Each \(U_i\) and \(W_i\) has dimension four. Proposition~\ref{prop:split} classifies the two shaded blocks by their respective images on \(W_i\), up to interchange of the two sides. An image of \(\Alt_3\) type consists of the alternating forms pulled back from a three-dimensional quotient of \(U_i\).}
+\label{fig:diagonal-branches}
+\end{figure}
+
+\section{Classification of the first component space}\label{sec:first}
+Here the first component space means the restriction \(b\mapsto B_b\) to \(W_1\). We first classify the pair \((A_1,C)|_{W_1}\) and then vary \(P=A_2|_{W_1}\). The rank of \(b\mapsto B_b(x,\cdot)\) on \(W_1\) is exactly three for \(x\in U_1\nz\), by Lemma~\ref{lem:incident}. Equivalently the first output part of the quadratic polar in direction \(x\) has rank three. This provides both the local classification condition and a fixed subspace to avoid in the extension search.
+
+\begin{lemma}\label{lem:linearkernel}
+For a four-dimensional \(W_i\), its radical bijection \(u_i\) cannot extend to a linear map.
+\end{lemma}
+\begin{proof}
+Choose the lifts \(b\mapsto a_i(b)\) linearly in \(Z_i\). Lemma~\ref{lem:incident} gives \(a_i(b)(u_i(b))+q_b(u_i(b))=1\) for every \(b\ne0\). If \(u_i\) were linear, the left side would be a degree-at-most-three binary polynomial in four variables. Its sum is zero in \(\F\), whereas the sum over the fifteen nonzero \(b\)'s is one.
+\end{proof}
+
+\subsection{Zero diagonal image}
+When \(A_1|_{W_1}=0\), \(R_b\cap U_1=\ker C(b)^t\), so all fifteen \(C(b)\) have rank three and distinct left radical lines. Their bilinear matrices form a four-space. A common right radical \(y\) is impossible in Branch~1. In fact \(B_b((0,y),\cdot)\) for \(b\in W_1\) would take values only in the three-dimensional annihilator of \(y\) in \(U_2^*\). The span from \(W_2\) has dimension three by Lemma~\ref{lem:incident}. This would give total rank at most six, instead of seven by Lemma~\ref{lem:partition}.
+
+\begin{proposition}[Finite classification for the zero image]\label{prop:zero}
+Four-spaces of \(4\times4\) matrices with constant nonzero rank three and distinct left radical lines have seventeen left-right equivalence classes. Seven have a common right radical. Of the other ten, exactly one has a linear left radical map. Representatives of the ten are \(C^{(0)},\ldots,C^{(9)}\) in Table~\ref{tab:zero}. The linear class is \(C^{(9)}\).
+\end{proposition}
+The equivalence uses \(\GL(U_1)\times\GL(U_2)\) on the matrix space, with \(\GL(W_1)\) accounting for its ordered basis. Appendix~\ref{app:alg} gives the rooted subspace enumeration. The extension computation also treats \(C^{(9)}\) directly.
+
+\subsection{Diagonal image of \texorpdfstring{\(\Alt_3\)}{Alt3} type}
+Choose coordinates \(x=(a,t)\in U_1\) with \(a\in\F^3\) and \(t\in\F\), and \(b=(w,s)\in W_1\) so that
+\[
+ A_1(w,s)(x,x')=w\cdot (a\times a'),\qquad
+ a\times a'=(a_1a'_2+a_2a'_1,\ a_0a'_2+a_2a'_0,\ a_0a'_1+a_1a'_0).
+\]
+For each \(w\ne0\) the two component indices \((w,0),(w,1)\) must use the two input vectors \((w,0),(w,1)\) in their radical plane. Consequently the axis \((0,1)\) is matched to itself and \(u_1(w,s)=(w,s+\eta(w))\) for a function \(\eta:\F^3\to\F\) with \(\eta(0)=0\).
+
+For a single mixed column, its functional on \(x\) is of the form
+\[
+ a^tDw+s\,a^tv+t\,\ell(w)+cst .
+\]
+Annihilation of \(u_1(b)\) for every \(b\) forces \(c=0\), \(\ell(w)=w^tv\), and \(w^tDw=\eta(w)w^tv\). At the axis \(b=(0,1)\) the mixed block must cut the full four-space down to the axis line. Hence the vectors \(v\) of the columns span \(\F^3\). It follows that each coordinate of \(\eta(w)w\) has degree at most two. Taking its sum over the cube gives \(\sum_w \eta(w)w=0\). This linear condition leaves a four-dimensional function space. It contains the three-dimensional space of linear \(\eta\)'s and the indicator of \(w\ne0\). An axis shear changes \(\eta\) by a linear function. Lemma~\ref{lem:linearkernel} leaves the normalization \(\eta(w)=1\) for \(w\ne0\).
+
+In that normalization \(D\) is symmetric and \(v=\operatorname{diag}D\). The column space is contained in
+\begin{equation}\label{eq:solM}
+ \mathcal E=\left\{\begin{pmatrix}D&\operatorname{diag}D\\
+                      (\operatorname{diag}D)^t&0\end{pmatrix}
+            :D=D^t\in M_3(\F)\right\}.
+\end{equation}
+The diagonal projection must be surjective. Conversely, surjectivity gives the radical line specified by \(u_1\) also for \(w\ne0\): evaluation on the axis equals \(w^t v\), which is nonzero for some column. The columns are independent. If some \(y\in U_2\nz\) annihilated the mixed tensor on the right, the \(W_1\) evaluations at \((0,y)\) would span at most three dimensions. The \(W_2\) evaluations again span three, contradicting the required rank seven. Thus the columns span a four-space in \(\mathcal E\).
+
+\begin{proposition}[Finite classification for the \(\Alt_3\) image]\label{prop:alt3}
+The four-spaces in \(\mathcal E\) with surjective diagonal projection have nine orbits under the simultaneous \(\GL_3(\F)\) action on the two quotient coordinates. Under changes of coordinates preserving the prescribed \(A_1\) and the normalized radical bijection, they form four classes, represented by \(M^{(0)},\ldots,M^{(3)}\) in Table~\ref{tab:alt3}. These are the first-side tensors for Branches~2 and~3.
+\end{proposition}
+A choice of column basis corresponds to a change in \(U_2\). Appendix~\ref{app:reps} describes the remaining action and the orbit calculation. For every admissible tensor the rank-three assertion in directions of \(U_1\) follows already from the bijection, independently of \(P\).
+
+\section{Projective incidence and covering constraints}\label{sec:inc}
+\subsection{Coset contributions}
+In profile \((4,4,0)\) every nonzero component has rank \(4,6\) or \(8\). A radical of dimension at least six would meet either four-space in dimension at least two, contrary to Lemma~\ref{lem:incident}. For \(f\in W_2\nz\) define
+\begin{equation}\label{eq:net}
+ s(f)=\#\{b\in f+W_1:\rk B_b=8\}
+          -4\#\{b\in f+W_1:\rk B_b=4\}.
+\end{equation}
+The weight measures radical use relative to a coset of sixteen rank-six forms. Such a coset would use three nonzero directions per component. A rank-eight form saves all three directions, whereas a rank-four form uses twelve extra. In particular,
+\[
+ \sum_{b\in f+W_1}\bigl(|R_b|-1\bigr)=3\bigl(16-s(f)\bigr).
+\]
+Large weight thus means that a coset uses few directions from the global partition.
+
+Let \(k\) count the rank-four components in \(W_1\). Equation~\eqref{eq:budget} gives \(n_1=85-5n_2\) and \(170+4n_2\) bent components, all outside \(W_1\). The weights on the nonzero cosets subtract four for each of the \(n_2-k\) rank-four components outside \(W_1\). Therefore
+\begin{equation}\label{eq:exact}
+ S=\sum_{f\in W_2\nz}s(f)=170+4k.
+\end{equation}
+In particular \(S\ge170\). The exact offset allows a stronger covering bound when \(W_1\) contains rank-four components.
+
+\begin{lemma}[Parity]\label{lem:parity}
+The bent count on every coset of \(W_1\) is even. For \(f\in W_2\nz\), \(s(f)\) is even and at most fourteen.
+\end{lemma}
+\begin{proof}
+The Pfaffian of the eight-dimensional form \(B_f+B_u\) is a polynomial of degree at most four in the four coordinates of \(u\in W_1\). The parity of its values is its squarefree degree-four coefficient. Translating the matrix entries by \(B_f\) changes only terms of degree at most three and so preserves this coefficient, even after reducing \(u_i^2=u_i\). At \(f=0\) every form is singular, and the coefficient vanishes. For \(f\ne0\) the coset contains the singular form \(B_f\). The even bent count is at most fourteen, and the term subtracted in \eqref{eq:net} is even.
+\end{proof}
+
+\subsection{A heavy plane and its extension}
+There are fifteen hyperplanes of \(W_2\). Each nonzero vector lies in seven of them, by counting nonzero covectors that vanish there. The sum of the hyperplane weights is \(7S\ge1190\); if each even weight were at most \(78\), their sum would be at most \(1170\). Hence some hyperplane has weight at least \(80\). Write \(s_7\) for its weight. If \(s_7\le88\), the eight points in the other coset have total at least \(82\), so some point outside has weight at least \(12\).
+
+\begin{lemma}[Fano-plane alternatives]\label{lem:fano}
+In a projective plane of weight at least \(80\), with all weights even and at most \(14\), one of the following occurs.
+\begin{enumerate}
+ \item A line of points of weight at least \(12\) and a fourth such point off the line.
+ \item A point of weight \(14\) and two further points of weight at least \(12\) forming a basis with it.
+ \item A line containing all points of weight at least \(12\), with at least two of weight \(14\), and a point off the line of weight \(10\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let \(h\) count the points of weight at least \(12\) and let \(j\) count those of weight \(14\). The sum is at most \(70+2h+2j\), so \(h+j\ge5\). A cap has size at most four: its unordered pairs determine distinct lines, and five points would give ten lines in a plane of seven. If the high-weight points have no point of weight \(14\), then \(h\ge5\) and the first alternative follows. With a point of weight \(14\), if the set spans the plane it contains a basis through that point. Otherwise \(h+j\ge5\) forces a whole line with at least two weights \(14\). The line contributes at most \(42\) and the four other points contribute at least \(38\), so some off-line weight is \(10\).
+\end{proof}
+The three alternatives in Figure~\ref{fig:weighted-fano} select bases for enumerating a heavy hyperplane. Once the forms on \(W_1\) and on a basis of the hyperplane are fixed, linearity determines the forms in seven nonzero cosets of \(W_1\). A fourth basis vector of \(W_2\) indexes one of the eight remaining cosets, and the other seven are obtained by adding the nonzero points of the hyperplane. The off-plane bound restricts the candidates for this single new generator, after which disjointness and weight can be checked for all eight cosets.
+
+\begin{figure}[!htbp]
+\centering
+\APNWeightedFanoFigure
+\caption{The three alternatives of Lemma~\ref{lem:fano}. The weights are schematic and each plane totals \(80\). Shading indicates weight at least \(12\), and a bold line marks a line of such points. In (i) its off-line companion can be the top point. In (ii) the triangle vertices give the required basis. In (iii) all four off-line points have weight \(10\).}
+\label{fig:weighted-fano}
+\end{figure}
+
+\subsection{When both diagonal images have \texorpdfstring{\(\Alt_3\)}{Alt3} type}
+Let \(f_0\) generate the kernel of \(A_2|_{W_2}\) and \(r_0\) the common radical of its image. The fourteen nonzero-image components use the fourteen input vectors outside \(\langle r_0\rangle\), in pairs sharing the radical plane of their common \(A_2\)-value. Thus \(u_2(f_0)=r_0\). Write \(s_0=s(f_0)\).
+\begin{itemize}
+ \item If \(s_0=14\), among the seven hyperplanes through \(f_0\) the sum of weights is \(7s_0+3(S-s_0)=566+12k\). Some such plane has weight at least the least even integer \(T_A\) greater than or equal to \((566+12k)/7\). Its other six points form three pairs \(\{f,f+f_0\}\). Each pair has weight at most \(28\), and their total is at least \(T_A-14\ge68\). The largest weight is at least \(24\), and the second largest at least \(20\), since the alternatives would give sums at most \(66\) and \(64\), respectively.
+ \item If \(s_0\le12\), among the eight hyperplanes avoiding \(f_0\) the sum is \(4(S-s_0)\ge632+16k\). Some such plane has weight at least \(80+2k\). Its restriction of \(A_2\) is an isomorphism onto the \(\Alt_3\) image. The outside extension may be taken to be \(f_0\).
+\end{itemize}
+For the first case the extension outside the plane supplies another nonzero diagonal value. In the second case the three plane generators must have independent diagonal values. These restrictions reflect the rank-three diagonal projection and apply in addition to the bent budget.
+
+Each rank-two form on \(U_2\) has a radical two-space, and each two-space is the radical of exactly one such form. There are \((15\cdot14)/(3\cdot2)=35\) choices. Exactly seven contain a fixed nonzero \(r_0\), by the seven quotient lines in \(U_2/\langle r_0\rangle\). Thus the \(35\) rank-two values and the zero value partition the possible second diagonal entries into \(36\) sets, with only eight sets relevant for any fixed \(r_0\).
+
+\section{Exhaustive exclusion of the three branches}\label{sec:search}
+\subsection{The common extension problem}
+Fix the first-side representative \((A_1,C)|_{W_1}\) and vary \(P\) through \(\Hom(W_1,\Alt(U_2))\). On the second side a basis of \(W_2\) is represented by four alternating forms
+\[
+ B_f=\begin{pmatrix}D_f&E_f\\E_f^t&J_f\end{pmatrix}.
+\]
+The entries \(D_f,E_f,J_f\) range over \(\Alt(U_1)\), all mixed matrices, and the second diagonal space prescribed by Proposition~\ref{prop:split}. Values at the other component indices are their linear combinations. The relevant group is
+\(\GL(U_1)\times\GL(U_2)\times\GL(W_1)\times\GL(W_2)\), acting by congruence and component reparametrization. After fixing the first-side representative, only its stabilizer acts on \(P\). For a fixed \(P\), second-side basis choices through a heavy plane suffice by Section~\ref{sec:inc}. Every rank or incidence condition below is invariant under the corresponding change of basis.
+
+Figure~\ref{fig:plane-extension} shows how a single additional choice \(B_g\) determines the forms on the eight indices outside the chosen hyperplane \(H\le W_2\), since \(B_{g+h}=B_g+B_h\) for \(h\in H\).
+
+\begin{figure}[!htbp]
+\centering
+\APNPlaneExtensionFigure
+\caption{Index geometry of a plane extension, \(W_2^\times=H^\times\sqcup(g+H)\). The seven nonzero indices of the three-space \(H\) form its projective plane. Binary labels give the coordinates of \(h\) in a basis of \(H\) on the left, and label \(g+h\) on the right. Thus \(000\) on the right denotes the new generator \(g\). Each displayed index \(f\) represents one component coset \(f+W_1\).}
+\label{fig:plane-extension}
+\end{figure}
+
+The first-side forms must have disjoint punctured radicals and no nonzero radical vector in \(U_2\). In addition, for \(y\in U_2\nz\) the full component evaluation at \((0,y)\) has rank seven and takes values in the annihilator of \((0,y)\), by Lemma~\ref{lem:partition} and alternation. Its image is that entire annihilator. On restriction to \(U_2\) the image is \(y^\perp\).
+
+When \(J_f=0\) on \(W_2\), the first-side evaluations \(P(b)(y,\cdot)\), \(b\in W_1\), must therefore span \(y^\perp\) for every \(y\ne0\). When \(A_2(W_2)\) has \(\Alt_3\) type, its forms are pulled back from \(U_2/\langle r_0\rangle\). Their evaluations vanish at \(y=r_0\), so \(P\) must still supply all three dimensions there. For \(y\ne0,r_0\), those evaluations span \(\langle y,r_0\rangle^\perp\): on the quotient, evaluating all alternating forms at a nonzero direction gives its annihilator. If the first-side evaluations at \(r_0\) span \(r_0^\perp\), some \(P(b)(r_0,y)\) is nonzero. By symmetry the same \(b\) supplies an evaluation at \(y\) outside \(\langle y,r_0\rangle^\perp\). Thus the rank test at \(r_0\) accounts for this projection test at every direction in Branch~3.
+
+Candidate second-side forms must have the prescribed one-dimensional radical intersection with \(U_2\). If \(J_f=0\), then \(\rk E_f=3\), forcing \(\rk B_f=6\) by the mixed block and singularity. For each \(x\) in a punctured first-side radical, \(B_f(x,\cdot)\) must avoid \(\{B_u(x,\cdot):u\in W_1\}\), by uniqueness of \(\beta_x\). This subspace has annihilator of dimension five, containing \(x\), so the avoidance computation uses four basis directions modulo \(x\). Each form \(B_f+B_u\) has rank at least four and the punctured radicals of all forms in the covered cosets must remain pairwise disjoint, including disjointness from the first-side radicals. These are necessary tests by Lemmas~\ref{lem:partition} and~\ref{lem:incident}. Finally the coset weights must permit \eqref{eq:exact}. The verifier can use the weaker inequality \(S\ge170\) where sufficient.
+
+\subsection{Branches 1 and 2}
+\begin{proposition}[Finite exclusions with zero second diagonal]\label{prop:12}
+For \(C^{(0)},\ldots,C^{(9)}\) with \(A_1=0\), and for the four \(M^{(i)}\) with the normalized \(\Alt_3\) diagonal, no permitted \(P\) and second-side four-space with \(J=0\) survive the necessary tests above. In the \(\Alt_3\) case the result includes \(P\) for which a first-side form has rank four.
+\end{proposition}
+For Branch~1 both sides have rank-six components because their diagonal blocks on their own input spaces vanish and their mixed blocks have rank three. For Branch~2 this argument applies to \(W_2\) only. The first-side search consequently treats separately the family with all first-side ranks six and the family containing rank four. For each first-side representative and each orbit of \(P\), enumerate all second-side forms with \(J_f=0\) satisfying the point tests. Form triples whose seven sums meet the point and disjointness tests, using the Fano alternatives of Lemma~\ref{lem:fano}. For every such triple check the possible fourth vectors and their cosets as in Section~\ref{sec:inc}. This covers every admissible four-space, since at least one hyperplane and one ordered basis have the tested properties.
+
+\subsection{Branch 3}
+\begin{proposition}[Finite exclusion with two \(\Alt_3\) images]\label{prop:3}
+For each first-side representative \(M^{(i)}\), no completion with an \(\Alt_3\) second diagonal survives the necessary tests. This includes both the case of rank six throughout \((W_1\cup W_2)\nz\) with the rank-three projection test at every \(y\ne0\), and the complement of that case.
+\end{proposition}
+The two images have the same type, so the sides can be swapped. A rank-four form on either side can be put on the first side. The search of the complement therefore covers these two families:
+\begin{itemize}
+ \item Some first-side component has rank four. The second side admits ranks four and six.
+ \item Both sides have rank six on their nonzero components. The first-side projection from \(P\) fails the rank-three test at some \(y\ne0\).
+\end{itemize}
+In both families, test every admissible \(r_0\) up to the stabilizer of \(P\), imposing rank three from \(P\) at \(r_0\). For a candidate form indexed by \(f\), the map \(y\mapsto B_f((0,y),\cdot)\) must have a one-dimensional kernel on \(U_2\). Its value at each \(y\ne0\) must also differ from \(B_u((0,y),\cdot)\) for every \(u\in W_1\nz\). Equality would put \(y\) in the radical of the component indexed by \(f+u\notin W_2\), contrary to Lemma~\ref{lem:incident}. The tests use just \(E_f,J_f\) and can precede the \(64\) choices of \(D_f\). Every nonzero diagonal value must have \(r_0\) in its radical.
+
+A further necessary condition uses the classification on the second side before choosing those \(64\) values. Denote the first-side mixed polar by \(M_i(x,y)\) and the pure polar on \(U_2\) by \(P(y,z)\), now as maps to \(W_1^*\). Let \(Q(a,a')=(\bar a\times\bar a',0)\) be the normalized pure polar, where the bar takes the first three coordinates. Any completed second side is equivalent to some \((Q,M_j)\) by a change of coordinates \(T\in\GL(U_2)\), with \(Tr_0=e_3\), and \(L\in\GL(U_1)\), together with an output isomorphism. For every \(x,y\ne0\) and all \(z\in U_2\), evaluating the polar at \((0,y),(x,z)\) gives the condition
+\begin{equation}\label{eq:swap}
+ M_i(x,y)=P(y,z)\quad\Longrightarrow\quad
+ M_j(Ty,Lx)\ne Q(Ty,Tz).
+\end{equation}
+Indeed the two input vectors are independent. If both projected polars vanished, their full polar would vanish, contradicting the APN derivative kernel \(\langle(0,y)\rangle\). The pure second-side block on \(U_1\) does not occur in this evaluation. The finite test searches for one fixed triple \(j,T,L\) satisfying all such implications together, up to automorphisms of the normalized second side. A completion must pass that test.
+
+The hyperplanes through \(f_0\) and those avoiding \(f_0\) are treated by the two cases in Section~\ref{sec:inc}, using the strengthened bounds in the complementary computation. For each hyperplane the pivot forms and their sums are required to have compatible diagonal values and pairwise disjoint punctured radicals across all cosets already present. The fourth generator is tested with the eight new cosets and the total weight condition. The covering argument applies irrespective of the ranks four or six on the two sides.
+
+\subsection{Coverage}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}l}
+\toprule
+Profile or branch & Cases included & Exclusion\\
+\midrule
+\((6,2,0),(6,4,2)\) & Both radical multiplicity types in dimension six & \ref{prop:six}\\
+\((5,5,2)\) & Constant-rank obstruction and both five-space extensions & \ref{prop:five}, \ref{prop:552}\\
+\((5,3,0)\) & Constant-rank obstruction, invertible \(R\), zero \(R\) with all sixteen classes & \ref{prop:five}, \ref{prop:530}\\
+Branch 1 & Seven common-right-radical classes excluded structurally, nine nonlinear classes and the linear class tested & \ref{prop:zero}, \ref{prop:12}\\
+Branch 2 & All rank six on \(W_1\), or a rank-four component on \(W_1\) & \ref{prop:12}\\
+Branch 3 & All rank six with the stronger projection condition, rank four on either side, or rank six with the relaxed projection condition & \ref{prop:3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proof of the main theorem}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume that a quadratic APN function in dimension eight is CCZ-equivalent to a permutation. Lemma~\ref{lem:criterion} gives complementary Walsh-zero spaces. The radical partition, Lemma~\ref{lem:incident}, and the one-dimensional intersection exclusion restrict their dimensions to the five profiles in Section~\ref{sec:profiles}. Proposition~\ref{prop:six} rules out the two profiles with a six-dimensional projection. The constant-rank obstruction and Propositions~\ref{prop:552} and~\ref{prop:530} exclude both profiles with a five-dimensional projection.
+
+The profile is therefore \((4,4,0)\). Proposition~\ref{prop:split} gives three branches. Propositions~\ref{prop:zero} and~\ref{prop:alt3} supply all necessary first-side representatives, with the common-right-radical class family already excluded in Branch~1. The incidence bounds guarantee a hyperplane and extension covered by Proposition~\ref{prop:12} or~\ref{prop:3}, according to the branch. Both results exclude a completion. This contradiction proves the theorem.
+\end{proof}
+
+\section{Discussion}
+The obstruction concerns a whole CCZ-class. In dimension six the Kim representative is quadratic and the permutation in its class has higher degree. Theorem~\ref{thm:main} rules out the same relationship in dimension eight. Any eight-dimensional APN permutation would have to be found in a class with no quadratic representative. The existence of such a permutation remains open.
+
+The argument uses two consequences of the radical partition at different scales. Locally, each Walsh-zero fiber specifies a radical incidence, and the equal cardinalities of \(W_i\nz\) and \(U_i\nz\) force these incidences to be bijections. Globally, the sizes of the radicals account for every nonzero input direction. In the four-dimensional profile, this global count controls the sum of the weights of the component cosets. Projective incidence then converts it into a condition on seven cosets and their possible extensions. The finite exclusions establish that these necessary local and global conditions cannot hold together in any of the five profiles.
+
+The derivative partition, the passage from Walsh-zero fibers to radical incidences, and the proof of the one-dimensional intersection obstruction use no count specific to dimension eight. In even dimension \(n\), each nonzero component with nontrivial radical uses at least three nonzero directions, giving \(\lvert(W_1\cup W_2)\setminus\{0\}\rvert\le (2^n-1)/3\). This provides an initial restriction on projection dimensions even when their alternating spaces are too large to classify. The dimension-eight proof also uses the small list of possible radical dimensions in \((4,4,0)\) and the quadratic Pfaffian on four-dimensional diagonal blocks. In higher dimensions, additional radical sizes change the weights available to the covering argument, and the diagonal restrictions and finite classifications require separate analysis.
+
+\subsection*{Acknowledgments and AI disclosure}
+The author acknowledges assistance from Gemini Neon (Google Antigravity) with exploration of the algebraic structure, development of the C/CUDA verification programs, Lean formalization, and preparation of the original manuscript. OpenAI Codex assisted with the editorial rewrite, including the proof diagram, mathematical exposition, source-to-manuscript cross-referencing and preparation of the reproducibility supplement. Claude (Anthropic) assisted with the final revision, including the five-dimensional figure, the tracing of controls and cross-checks to their source files, and the correction of one arithmetic statement in the Lean challenge file.
+
+\appendix
+\input{appendices}
+\input{references}
+\end{document}

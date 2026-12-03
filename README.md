@@ -1,9 +1,9 @@
-# Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions
+# Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24763912.svg)](https://doi.org/10.5281/zenodo.24763912)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772549.svg)](https://doi.org/10.5281/zenodo.24772549)
 [![CI](https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence/actions/workflows/lean.yml/badge.svg)](https://github.com/LizzoLizard/apn8-ccz-quadratic-nonexistence/actions/workflows/lean.yml)
 
-**Author:** Daniel Ayomide Shittu (Rowan University) · **Project page & PDF:** https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/ · **Zenodo Archive (v1.1.0):** https://doi.org/10.5281/zenodo.24763912 (Concept DOI: https://doi.org/10.5281/zenodo.24730439)
+**Author:** Daniel Ayomide Shittu (Rowan University) · **Project page & PDF:** https://lizzolizard.github.io/apn8-ccz-quadratic-nonexistence/ · **Zenodo Archive (v1.2.0):** https://doi.org/10.5281/zenodo.24772549 (Concept DOI: https://doi.org/10.5281/zenodo.24730439)
 
 This repository contains the complete formalization (`formalization.yaml` + `leanprover/comparator` Challenge/Solution suite), deterministic C/CUDA reproducibility suite, archived exhaustion logs, and manuscript proving:
 
@@ -11,13 +11,16 @@ This repository contains the complete formalization (`formalization.yaml` + `lea
 
 The proof requires **zero symmetry assumptions**, **zero nonlinearity assumptions**, and **zero random sampling**. It reduces the existence of an 8-bit CCZ-quadratic APN permutation to complementary $8$-dimensional Walsh-zero subspaces $Z_1 \oplus Z_2 = \mathbb{F}_2^{16}$, classifies every surviving projection profile $(d_1, d_2, d_\cap) = (\dim W_1, \dim W_2, \dim(W_1 \cap W_2))$, kernel-checks the core finite lemmas and projective covering bounds the reductions use in standalone zero-Mathlib Lean 4.15.0 (subspace classifications and orbit counts are certified by the C verifiers and independently re-derived), and exhausts the surviving finite branches with positive-controlled C and CUDA verifiers.
 
+> **v1.2.0 (2026-12-03).** The manuscript is rewritten as a conventional mathematical paper (`paper/manuscript.tex`, `paper/paper.pdf`) with six figures, four appendices and a Computational Verification Supplement (`paper/computational-verification.pdf`). New audit scripts `paper/audit_case_b_830.py` and `paper/audit_alt3_orbits.py` independently regenerate the 830 mixed-column three-spaces and the 448 normalized $\mathrm{Alt}_3$ spaces. `controls/` adds the PG(1,4) and `(5,5,2)` positive controls and the Alt3[0] CPU/T4/A100 checkpoint comparison. In `lean/Challenge.lean` and `lean/Solution.lean` the `(5,5,2)` arithmetic clause now lists the true orbit sizes `20 + 120 + 120 + 120 + 360 + 90 = 830`; the comparator passes all 12 theorems. Verifiers and logs are unchanged. The v1.1.0 manuscript is kept in `paper/v1.1.0/`.
+>
 > **v1.1.0 (2026-12-02).** Complete unconditional closure including the full Branch 3 $(\mathrm{Alt}_3,\mathrm{Alt}_3)$ rank-4 and relaxed Pass-1 extension (`63,577` automorphism orbits, `verify_c/21`, `logs/21_branch3_delta/`, with brute-force oracle cross-checks and 8 exact shard replays), the Branch 2 rank-4 extension (`3,986` orbits, `verify_c/12`), the 3 non-normalizable `(5,3,0)` bijection classes (`verify_c/05d`), direct `ORB9[9]` exhaustion (`verify_c/06v2`), and independent internal re-derivations of all key classifications (`verify_c/14..20`).
 
 ## Directory Layout
 
 - `formalization.yaml` — Machine-readable formalization metadata (`mathlib-initiative/formalization.yaml` schema `v0.4`), documenting exact scope, axioms, fidelity, and alignment.
 - `LICENSE` — MIT License.
-- `paper/paper.tex` & `paper/paper.pdf` — Complete manuscript.
+- `paper/` — The manuscript (`manuscript.tex` with `figures.tex`, `appendices.tex`, `references.tex`, `preamble.tex`; compiled as `paper.pdf`), the Computational Verification Supplement (`computational-verification.tex`/`.pdf`), the audit scripts (`python3 paper/audit_case_b_830.py verify_c/case_b_830.h`, `python3 paper/audit_alt3_orbits.py`), `REVISION_NOTES.md`, and the v1.1.0 manuscript in `v1.1.0/`. Build with `tectonic manuscript.tex` inside `paper/`.
+- `controls/` — Positive controls and cross-checks cited by the supplement, with a README and `SHA256SUMS`.
 - `lean/` — Comparator-verified Pure-`Init` Lean 4.15.0 formalization (**zero Mathlib**, **zero `sorry`**, **zero `native_decide`**, **zero `set_option`**, **zero custom axioms**):
   - `ChallengeDefs.lean` — Zero-import textbook definitions and explicit finite exhaustion hypotheses (trusted base).
   - `Challenge.lean` — Comparator specification (`12` flagship theorems: `11` unconditional + `1` explicit master reduction; imports only `ChallengeDefs`).

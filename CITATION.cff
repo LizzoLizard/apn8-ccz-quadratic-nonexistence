@@ -1,19 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it using the following metadata."
-title: "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
+title: "Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
 authors:
   - family-names: "Shittu"
     given-names: "Daniel Ayomide"
     affiliation: "Rowan University"
     email: "ologicstudy@gmail.com"
 type: software
-date-released: 2026-12-02
-version: "v1.1.0"
-doi: "10.5281/zenodo.24763912"
+date-released: 2026-12-03
+version: "v1.2.0"
+doi: "10.5281/zenodo.24772549"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24763912"
-    description: "Zenodo archive of v1.1.0"
+    value: "10.5281/zenodo.24772549"
+    description: "Zenodo archive of v1.2.0"
   - type: doi
     value: "10.5281/zenodo.24730439"
     description: "Concept DOI (all versions)"
@@ -39,11 +39,11 @@ abstract: >-
   are discharged by positive-controlled C and CUDA verifiers with SHA-256-archived logs.
 preferred-citation:
   type: article
-  title: "Unconditional Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
+  title: "Nonexistence of 8-Bit APN Permutations CCZ-Equivalent to Quadratic Functions"
   authors:
     - family-names: "Shittu"
       given-names: "Daniel Ayomide"
       affiliation: "Rowan University"
   year: 2026
-  doi: "10.5281/zenodo.24763912"
+  doi: "10.5281/zenodo.24772549"
   notes: "Preprint"

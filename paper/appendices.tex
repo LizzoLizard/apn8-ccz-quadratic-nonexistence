@@ -1,0 +1,239 @@
+\section{Mathematical enumeration procedures}\label{app:alg}
+For \(X\) a binary space, one can enumerate its \(d\)-subspaces by traversing their reduced row-echelon basis matrices. Equivalently, starting with a seed space \(H\), one can repeatedly adjoin the least representative of a nonzero coset \(x+H\), retaining \(\langle H,x\rangle\) exactly when every new vector passes the specified test. If using increasing representatives, the greedy increasing sequence in any target space containing \(H\) gives a path to that space. Every test used at an intermediate step must hold in any accepted final space. Gaussian elimination, evaluation of linear maps, and ranks below are over \(\F\).
+The common subspace enumeration, with \(\operatorname{Valid}(H,K)\) the test on an enlargement \(H<K\), can be written as follows. This version permits repeated paths and takes a set of outputs.
+\begin{quote}
+\begin{minipage}{\linewidth}
+\begin{tabbing}
+\qquad\=\qquad\=\qquad\=\kill
+\textsc{Extend} \((H,d)\)\\
+\>if \(\dim H=d\), emit the reduced row-echelon basis of \(H\) and return\\
+\>for each nonzero coset \(x+H\) in the ambient space\\
+\>\>put \(K=H+\langle x\rangle\)\\
+\>\>if \(\operatorname{Valid}(H,K)\), call \textsc{Extend} \((K,d)\)
+\end{tabbing}
+\end{minipage}
+\end{quote}
+For an orbit census, act on each emitted space by the indicated group, reduce each image to the same basis convention, and retain the least basis in that orbit. This operation preserves coverage whenever the test is invariant under the group.
+
+\subsection{Six-dimensional subspaces and column pairs}
+The two pair types are rooted at \(\langle A,B\rangle\) in Table~\ref{tab:alt6}, with the first form in canonical rank-four coordinates. To check the roots, enumerate the forms \(B\) for which both \(B,A+B\) have rank four, and partition by \(\dim(\ker A\cap\ker B)\). Apply the stabilizer of \(A\) to \(B\). The orbits of the two specified matrices have sizes \(12\) and \(2160\), equal to the two candidate counts. For equal kernels, use the stabilizer of the rooted pair to cover the constant-rank-four three-space extensions by the two listed three-space roots. There are \(600\) candidate cosets, in orbits of sizes \(360\) and \(240\) under the pointwise pair stabilizer. The pairwise-distinct case can start from the pair itself. Extend to dimension six, rejecting a new coset if any of its forms has rank other than four, or, in the distinct case, if any radical repeats. Both rejection tests are hereditary and all successful paths terminate after at most four enlargements.
+  
+For each resulting space \(H\) let \(\rho(L)=(L(A)|_{D_A})_{A\in H\nz}\). Compute \(\ker\rho\) by linear equations and enumerate representatives of the \(30\)-dimensional quotient. For a quotient element \(L\), store the set \(Z(L)\) of indices where its restriction is zero. Discard \(L\) if the one-dimensional kernels of its nonzero restrictions repeat. For surviving \(L,L'\), test whether \(L+L'\) also survives and the three zero sets partition \(H\nz\). This is an exact test: at each index precisely two of the three restrictions are nonzero and they coincide. For any two indices their two pairs of nonzero restrictions share at least one column, so injectivity within each column implies global injectivity of the selected vector. The finite searches find no candidate with empty zero set, so a partition with one set equal to all of \(H\nz\) is excluded as well.
+
+\subsection{Five-dimensional subspaces and extensions}
+Enumerate the five-spaces of \(\Alt_5(\F)\). For every space form the bipartite graph from its \(31\) nonzero forms to the \(31\) nonzero vectors, placing an edge at each radical incidence. An augmenting-path matching test decides whether the radical bijection is possible. If all ranks are four, record the nullity of the column equations. For the surviving spaces containing a rank-two form, check the rank-two hyperplane and congruence to \eqref{eq:star5}. The rank-two hyperplane determines a nonzero covector factor. For each such factor, the nondegenerate alternating quotient forms on its annihilator give \(28\) choices, giving \(31\cdot28=868\).
+
+For \(V_B\), solve the rank-four equations and reduce the column space modulo \(E_0\). In coordinates \((\alpha,t)\) on \(V_B\), with \(\alpha\) the star coordinates and \(J\) the invertible alternating form on the last four input coordinates, a column has bottom part \(D\alpha+tv\). Its top coordinate is determined by evaluating on the rank-four radical \((1,J^{-1}\alpha)\) at \(t=1\). This requires \(J^{-1}D\) to be symmetric, and then \(v\) is arbitrary. The \(14\)-dimensional space of columns has a \(5\)-dimensional shear subspace \(E_0\). For every three-space of the resulting nine-space, restrict a basis to the fifteen rank-two radicals. Retain it if each common kernel is a line and these lines are distinct. The rank-four lines exhaust the sixteen vectors outside \(\ker\epsilon_0\), whereas the rank-two lines lie inside it. Apply the stabilizer in Section~\ref{sec:five} and mark each orbit.
+
+For \((5,5,2)\) the search uses the following order.
+\begin{enumerate}
+ \item For each mixed-block representative assign the remaining alternating three-dimensional block on a basis of \(W_1\). Check disjoint radicals within \(W_1\nz\).
+ \item Choose \(W_0\) on which \(u_1\) is linear. Put \(U_0=u_1(W_0)\). Every \(U_2/U_0\) is a graph of a map \(T\to U_1/U_0\) in \(V/U_0\). Enumerate all \(2^9\) maps and reject if a radical of a component in \(W_1\setminus W_0\) meets \(U_2\), or if a radical vector in \(U_2\setminus U_0\) already occurs in a first-side radical.
+ \item Restrict the first-side forms to \(U_2\). Choose any of the \(868\) second-side spaces with the two prescribed independent forms on \(W_0\). Reject if this space contains any other first-side restriction to \(U_2\), by the required global injectivity. Extend the prescribed two forms by a basis of this second space. This fixes a basis on \(W_2/W_0\) through the restriction isomorphism.
+ \item In a splitting with \(U_2\) first, keep the mixed and pure values already prescribed on \(W_0\). Solve the rank-four radical equations for the mixed columns on the three new basis elements. Test the rank-two restrictions for distinct radical lines. Restricting the homogeneous solution space to these radicals may be used to accelerate this test, provided every lift of a passing restriction is restored.
+ \item Extend the last alternating three-dimensional block on the three new basis elements. Test full radical disjointness with all previously assigned components, adjoining one affine coset of new component indices at a time.
+\end{enumerate}
+All these loops are bounded. Agreement on \(W_0\), the two radical bijections and injectivity of restriction justify the filters, and the successive choices prescribe every entry of a possible \(B|_{W_1\cup W_2}\).
+
+For \((5,3,0)\), enumerate the bijections \(v\) and take the least representative under domain reparametrization. For each solve the seven equations defining \(E_v\), test its evaluation ranks, and enumerate an arbitrary ordered five-tuple from \(E_v\), allowing repeated and zero entries. For the identity class the same alternating coordinate maps cover invertible \(R\). For fixed \(Q\), take the list of all \(P_w\in\Alt_5(\F)\) satisfying \eqref{eq:avoid5} for each \(w\in W_2\nz\). Choose \(P\) on a basis from the three lists. Keep the choice only if its remaining four linear combinations are in their lists. This checks all linear assignments, including those where some \(P_w=0\). The test needs only the direction restrictions of the original APN function and admits any first-side pure block.
+
+\subsection{Four-dimensional tensor spaces and completion}
+For a zero diagonal image use the rank-three matrix \(C_*= \operatorname{diag}(1,1,1,0)\) as a root, since left-right equivalence is transitive on matrices of a given rank. For every two-space through that root, check constant rank and distinct left radicals, and mark its orbit under the root stabilizer. The six representatives, in the row encoding below, have second generators \(1026,1028,1084,1260,1280,8012\) in hexadecimal. Extend each by successive cosets to dimension four with the same checks. Canonicalize the basis of each extension. To identify two rooted copies in the same unrooted class, move a rank-three matrix of the space to \(C_*\), move a two-space through it to its root representative, and compare the extensions under the stabilizers. This tests exactly all re-rootings and all changes of coordinates preserving the roots. For the \(\Alt_3\) image the direct enumeration of four-spaces in \eqref{eq:solM} suffices, with the action in Appendix~\ref{app:reps}.
+
+For the extension of a fixed first-side pair, the following describes the enumeration at the level of spaces.
+\begin{enumerate}
+ \item Enumerate the \(2^{24}\) assignments of \(P\). Check first-side radical conditions and the branch-specific projection condition. Retain one representative per orbit under the stabilizer of the first-side pair. In the zero-diagonal first side, one can split the \(24\) coordinates into a shear image of dimension \(16\) and a complementary coordinate space. The full loops restore the shear image. Radical disjointness within \(W_1\) is invariant along each such shear, and the tests involving \(U_2\) are applied after restoration.
+ \item For each retained \(P\) enumerate the candidate second-side matrices. Before testing pure blocks, use the mixed and second diagonal blocks for the incidence test in the additional Branch~3 search. Compute the punctured radicals of \(B_f+B_u\) over all \(u\in W_1\), reject rank below four, and record \(s(f)\). The fast pool test for directions in the first-side radical union uses an annihilator basis as in Section~\ref{sec:search}. The search can defer disjointness within and between candidate cosets until a plane or extension is tested.
+ \item Enumerate the seven forms of a candidate plane by enumerating a basis and adding its four other sums. Use the three alternatives of Lemma~\ref{lem:fano} when the plane has zero second diagonal or avoids the axis, with the independent diagonal values required in the latter case. When the plane contains the axis, enumerate its axis form of weight \(14\) and two pairs meeting the pair thresholds. The third pair is determined by addition. Check all seven forms, their diagonal constraints, the required weight, and disjoint punctured radicals of the corresponding cosets.
+ \item For each retained plane, try a form outside the plane. Test its eight translates by the plane, their weights and disjointness. If the plane avoids the axis in Branch~3, take the axis as the extra form. When the plane contains the axis, choose an extra form with diagonal value extending the two existing independent values. With zero second diagonal and \(s_7\le88\), some extra form has weight at least \(12\). For \(s_7\ge90\) all possible extra forms in the pool may be tried.
+\end{enumerate}
+Adjacency tables encode the requirements that sums lie in the pool and cosets have disjoint radicals. A partial tuple can be dropped whenever its weight plus \(14\) per remaining point falls below the target. In the third Fano alternative with an injective diagonal projection, there are four distinct off-line diagonal values. If the line has weight \(40\), all four off-line weights must be \(10\) at threshold \(80\); if it has weight \(42\), at least three must be \(10\). Thus testing at least one fixed off-line value in the first case and two in the second suffices. Higher weight thresholds preserve these necessary tests.
+
+For \eqref{eq:swap}, fix \(j,T\). At each \(x\ne0\), start with the fifteen possible \(Lx\) and eliminate any image violating the implication for some \(y,z\). Assign the images of a basis and test all nonzero combinations for membership in the resulting allowed sets. Since every allowed image is nonzero, passing forces an isomorphism. The template stabilizer acts by \((T,L)\mapsto (A T,B L)\), with the same invertible output change on both compared terms. One \(T\) per left orbit with all allowed \(L\)'s therefore covers the same existence test. The first-side stabilizer of \(P\) acts on \(r_0\) independently, and each retained representative must still satisfy the rank condition at \(r_0\).
+
+Each step enumerates a finite set of matrices, subspaces, cosets, or group elements, and no recursive enumeration increases dimension beyond the target. The rank, incidence, and weight tests are necessary for a completion. The heavy-plane proofs ensure that any completion supplies at least one of the enumerated ordered bases. This yields completeness for exclusion even when a program retains partial configurations satisfying only a subset of the necessary conditions.
+
+\section{Symmetry and representatives}\label{app:reps}
+An alternating matrix is encoded in hexadecimal by its entries above the diagonal, in lexicographic order of pairs \((i,j)\) with \(i<j\), starting at the least significant bit. A full matrix is encoded by its rows from the least significant bits upward, with the least significant bit of a row giving its first entry. Binary vector labels use the same order of basis entries.
+
+\subsection{Dimension six}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Radical condition & Root & Retained six-spaces\\
+\midrule
+Repeated radical & \(\langle 0201,0025,0048\rangle\) & 0\\
+Repeated radical & \(\langle 0201,0025,0410\rangle\) & 8\\
+Distinct radicals & \(\langle 0201,0028\rangle\) & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All eight six-spaces have the first three generators \(0201,0025,0410\).
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Remaining generators & Number of distinct radicals & Multiplicities\\
+\midrule
+\(0818,1100,2180\) & \(21\) & \(21\) of size \(3\)\\
+\(0819,1101,21c4\) & \(61\) & \(60\) of size \(1\), one of size \(3\)\\
+\(081a,1101,2185\) & \(21\) & \(21\) of size \(3\)\\
+\(081b,1100,21c1\) & \(61\) & as above for \(61\)\\
+\(081c,1145,21c1\) & \(61\) & as above for \(61\)\\
+\(081d,1144,2185\) & \(61\) & as above for \(61\)\\
+\(081e,1144,21c4\) & \(61\) & as above for \(61\)\\
+\(081f,1145,2180\) & \(61\) & as above for \(61\)\\
+\bottomrule
+\end{tabular}
+\caption{The normalized covering list for Proposition~\ref{prop:six}.}
+\label{tab:alt6}
+\end{table}
+The dimension-six root stabilizer can be enumerated in a decomposition into a symplectic four-space and the two-dimensional radical. Its blocks comprise \(\operatorname{Sp}_4(\F)\) on the quotient, \(\GL_2(\F)\) on the radical, and every lift of the four basis vectors by radical vectors. For the repeated-radical root one may use the subgroup fixing both specified forms to reduce the extensions. The eight spaces are a covering list in the chosen normalization, so pairwise incongruence of the listed spaces is unnecessary.
+
+\subsection{Dimension five}
+For \(V_B\) the first four basis vectors are the star generators in increasing order and the fifth is the added rank-four form. Encode a column \(L\) as a \(5\times5\) binary matrix mapping component coordinates to input covector coordinates. The following decimal codes give lifts of bases of the six quotient three-spaces. The stabilizer acts on \(L\) by \(L(A)\mapsto G^t L(H^{-1}A)\), where \(H(A)=G^t A G\). Orbit sizes sum to \(830\).
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Class & \multicolumn{3}{c}{Column basis codes} & Orbit size\\
+\midrule
+\(V^0\) & 8388640 & 4457536 & 2400448 & 20\\
+\(V^1\) & 8388640 & 2159488 & 22881472 & 120\\
+\(V^2\) & 262208 & 4215808 & 32548768 & 120\\
+\(V^3\) & 262208 & 12604448 & 22620032 & 120\\
+\(V^4\) & 8389408 & 10539040 & 31007904 & 360\\
+\(V^5\) & 262976 & 4215808 & 11378912 & 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tabular}{ccc}
+\toprule
+\((v(1),\ldots,v(7))\)&\(\dim E_v\)&Preimages of \(1,2,4\)\\
+\midrule
+\((1,2,3,4,5,6,7)\)&3&basis\\
+\((1,2,3,4,5,7,6)\)&3&basis\\
+\((1,2,3,4,6,5,7)\)&3&basis\\
+\((1,2,3,4,7,6,5)\)&3&basis\\
+\((1,2,5,3,4,7,6)\)&3&basis\\
+\((1,2,5,3,6,4,7)\)&2&basis\\
+\((1,2,5,3,7,6,4)\)&2&basis\\
+\((1,2,6,3,4,5,7)\)&2&basis\\
+\((1,2,6,3,5,7,4)\)&2&basis\\
+\((1,2,6,3,7,4,5)\)&3&basis\\
+\((1,2,7,3,4,6,5)\)&2&basis\\
+\((1,2,7,3,5,4,6)\)&2&basis\\
+\((1,2,7,3,6,5,4)\)&3&basis\\
+\((1,2,4,3,5,6,7)\)&3&line\\
+\((1,2,4,3,6,7,5)\)&2&line\\
+\((1,2,4,3,7,5,6)\)&2&line\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The evaluation-admissible classes for \(R=0\) in \((5,3,0)\), under reparametrization of \(W_2\).}
+\label{tab:sigma}
+\end{minipage}
+\end{center}
+The domain action on bijections is free, so each orbit has size \(168\), and the full classification has \(7!/168=30\) classes. The \(13\) basis cases may equivalently be represented by permutations fixing \(1,2,4\). The three line cases in the table give \(2^{15},2^{10},2^{10}\) choices of \(Q\) per first-side class.
+
+\subsection{Dimension four}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+Class & Mixed matrix basis & Class & Mixed matrix basis\\
+\midrule
+\(C^{(0)}\)&\(4017,232a,1280,0421\)&\(C^{(5)}\)&\(41a5,28c0,1028,0421\)\\
+\(C^{(1)}\)&\(4017,239a,1280,0421\)&\(C^{(6)}\)&\(41a5,29dd,1028,0421\)\\
+\(C^{(2)}\)&\(4083,2b98,1280,0421\)&\(C^{(7)}\)&\(4845,2bfd,1028,0421\)\\
+\(C^{(3)}\)&\(4086,28ca,1280,0421\)&\(C^{(8)}\)&\(484d,2a89,1028,0421\)\\
+\(C^{(4)}\)&\(41a0,2ae2,1028,0421\)&\(C^{(9)}\)&\(6410,4201,8024,0846\)\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The ten zero-diagonal classes without a common right radical. The entries are hexadecimal.}
+\label{tab:zero}
+\end{minipage}
+\end{center}
+
+In the \(\Alt_3\) normalization, the four-space in \(\mathcal E\) has a one-dimensional kernel under the diagonal projection, chosen in seven ways. For each kernel line the space is a graph modulo that line, giving \(2^6\) choices. The total is \(448\). Simultaneous quotient basis changes and simultaneous axis shears act by congruence on the column matrices with
+\[
+ H=\begin{pmatrix}A&0\\\lambda&1\end{pmatrix},
+ \quad A\in\GL_3(\F),\quad \lambda\in(\F^3)^*.
+\]
+Indeed the same \(A\) is required in the domain and range of \(u_1\), and preserving \(u_1\) then requires the same \(\lambda\); congruence preserves the pure block with the coordinated component reparametrization. Under the \(168\) transformations with \(\lambda=0\) the nine orbit sizes are \(7,21,28,42,42,56,84,84,84\). With all \(1344\) transformations the orbit sizes are \(56,168,168,56\), in the order of Table~\ref{tab:alt3}. The table records one basis per orbit.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{clc}
+\toprule
+Class & Mixed column basis (decimal) & Orbit size\\
+\midrule
+\(M^{(0)}\)&\(4105,18,8352,19456\)&56\\
+\(M^{(1)}\)&\(4105,18,8612,19456\)&168\\
+\(M^{(2)}\)&\(4105,18,8928,19456\)&168\\
+\(M^{(3)}\)&\(18,12717,4681,19456\)&56\\
+\bottomrule
+\end{tabular}
+\caption{The four \(\Alt_3\)-image classes. Each column matrix pairs the component index with the first input vector.}
+\label{tab:alt3}
+\end{table}
+For extending a fixed tensor the group used is its full stabilizer under the relevant input and component changes. It can be found by solving for a change of column basis from its action on each independent column. The resulting action on \(P\) is the induced linear action on alternating-valued maps. The orbit criterion and the orbit--stabilizer checks for these \(P\)'s are documented in the supplement. For Branch~3 the subgroup fixing \(P\) acts on the eligible \(r_0\)'s, preserving their eligibility and the existence of an extension.
+
+\section{Computational reproducibility}\label{app:repro}
+The accompanying \supp{} is distributed with this manuscript as \path{computational-verification.pdf}. It records the released verifier filenames and arguments, counts by branch and representative, checksums, reported hardware and runtimes, and cross-checks. The data and source are associated with release v1.1.0 of the original manuscript \cite{Artifact}. CPU and GPU checks are identified by scope in that supplement. Some full computations are represented by archived production runs and coverage checks.
+
+\section{Scope of the Lean formalization}\label{app:lean}
+The repository uses Lean~4.15.0 and standalone modules based on Lean's \code{Init}, with no Mathlib dependency. The specification in \code{Challenge.lean} and its proofs in \code{Solution.lean} state finite or arithmetic counterparts of parts of the argument. The table identifies representative declarations in \code{lean/src}; it describes the mathematical data checked by each declaration.
+\begin{longtable}{p{0.28\linewidth}p{0.65\linewidth}}
+\toprule
+Location here & Declarations and scope\\
+\midrule
+\endhead
+Sections 3--4 &
+\path{ccz_perm_no_dim1_intersection} checks the Boolean contradiction in the fiber argument.
+\path{tier3_exact_5_surviving_dimension_profiles} checks the profile arithmetic. The pointwise radical partition and the Fourier and fiber arguments are given in the text.\\
+Section 5 &
+\path{tier3_dim6_rkA1_eq_4} and \path{tier3_dim6_schur_forces_semibent} check rank consequences from the stated numerical premises.
+\path{tier3_dim6_cblock_partition_and_2x2_rigidity} checks finite restriction identities.
+\path{pg24_chevalley_warning_zero_count_odd} checks the parity consequence from its counting premise.\\
+Sections 6.1--6.2 &
+\path{tier3_5d_kerA1_trivial_on_all_F2_8} and \path{tier3_5d_caseA_nullity5_kills_apn} check numerical reductions.
+\path{tier3_5d_caseB_canonical_verified} checks the rank and radical data of the canonical space.\\
+Sections 6.3--6.4 &
+\path{tier3_552_u1_eq_u2_on_W0_linearity} checks the binary two-space identity.
+\path{tier3_caseB_count_868_and_stab_orbits_830} checks arithmetic identities.
+\path{tier3_530_rkR_1_or_2_impossible} and
+\path{tier3_530_all24_R0_bijections_exact_13_valid} check finite statements on the \(512\) maps and the normalized \(24\) bijections.\\
+Sections 7--8 &
+\path{alt4_pfaffian_characterization},
+\path{alt4_max_singular_subspace_dim_le_3} and
+\path{tier3_440_pigeonhole_kills_3_of_5_alt4_types} check Pfaffian and dimension arithmetic.
+\path{tier3_440_all9_case1_orbits_verified},
+\path{tier3_440_alt3_all9_knife_edge_rk3}, and
+\path{tier3_440_alt3_canonical_solM_basis}
+check properties of supplied representatives and basis vectors.
+\path{tier3_440_all9_orb9_shear_rank_16} checks the listed shear ranks.\\
+Section 9 &
+\path{pg32_every_point_in_7_hyperplanes}, \path{pg32_averaging_arithmetic},
+\path{pg22_fano_max_cap_is_4}, \path{pg22_sum_ge80_zero_gap_three_cases},
+\path{pg32_coset_pigeonhole_ge12}, \path{alt3_alt3_caseA_hyperplane_ge82},
+\path{alt3_alt3_caseA_pnet_ge24_and_ge20},
+\path{alt3_alt3_caseB_hyperplane_ge80}, and
+\path{alt4_rank2_count_35_and_r0_incidence} check incidence or arithmetic. The parity proof and strengthened rank-four bound are in the text.\\
+Section 10 &
+\path{gpu_exhaustion_orbit_and_triple_accounting} in the challenge checks equalities between supplied counts. It is an arithmetic statement.\\
+\bottomrule
+\end{longtable}
+The master declaration \path{APN8QuadChallenge.no_8bit_ccz_quadratic_apn_permutation_explicit} takes a \path{CCZQuadAPN8Candidate}, which is a record of an admissible dimension triple and diagonal-image types satisfying the encoded admissibility predicates. Its second argument, \path{FiniteExhaustionHypotheses C}, supplies five propositional exclusions:
+\begin{enumerate}
+ \item \path{noDim6}, excluding the two profiles with \(d_1=6\).
+ \item \path{noProfile552}, excluding \((5,5,2)\).
+ \item \path{noProfile530}, excluding \((5,3,0)\).
+ \item \path{noProfile440Branch12}, excluding Branches~1 and~2 in \((4,4,0)\).
+ \item \path{noProfile440Branch3}, excluding Branch~3 in \((4,4,0)\).
+\end{enumerate}
+The declaration derives a contradiction from those exclusions for the reduced record. The identification of a quadratic APN function with such a record is the mathematical reduction of Sections~2--7. The external classification propositions and exhaustive exclusions supply the mathematical justification for the five fields, including the additional cases documented in Section~\ref{sec:search}. The Lean arithmetic checks of classification counts take supplied values or finite data as their input.
+The six-orbit decomposition and the weighted census in Appendix~\ref{app:reps} are checked by \path{tier3_caseB_count_868_and_stab_orbits_830} in \path{Profile552Elimination.lean}.

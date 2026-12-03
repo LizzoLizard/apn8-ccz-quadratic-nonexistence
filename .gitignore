@@ -7,3 +7,4 @@ lean/.lake/
 !logs/**/*.log
 .DS_Store
 private/
+!controls/*.log

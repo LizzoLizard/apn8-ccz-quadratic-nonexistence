@@ -1,0 +1,3 @@
+=== POSITIVE CONTROL & AUTOPSY OF TIER-3 (5, 5, 2) D_2 KILL ===
+  (2,2,2) [5 4-tuples]: bijs=2680 | POSCTRL W_2 self-disj=12080 | avoids U_1=6 | avoids K_1=0 | single-d K_1 kill=2557
+  (2,4,4) [5 4-tuples]: bijs=1344 | POSCTRL W_2 self-disj=6528 | avoids U_1=28 | avoids K_1=0 | single-d K_1 kill=1305
