@@ -1,0 +1,4 @@
+[08z] A4W1=0 A4W2=0 delta=0
+[08z] rank-4 W2 pool entries: 0
+==> M5_V3 DONE ci=0 [0..2) r0=[1..15] in 170.74s (0.01 orb/s): 3D_B=96339(max=88) 3D_A=2862(max=86) | 4D_ANY=0+0 | 4D_ge170=0+0!!
+          1980678144  maximum resident set size

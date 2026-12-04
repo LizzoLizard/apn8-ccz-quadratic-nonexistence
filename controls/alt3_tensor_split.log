@@ -1,0 +1,8 @@
+linear    span=3  count=  4096  x2520=10321920
+linear    span=4  count= 28672  x2520=72253440
+nonlinear span=3  count=  4096  x2520=10321920
+nonlinear span=4  count= 28672  x2520=72253440
+ORB_M4[0] valid=True linear=False span=4
+ORB_M4[1] valid=True linear=False span=4
+ORB_M4[2] valid=True linear=False span=4
+ORB_M4[3] valid=True linear=False span=4

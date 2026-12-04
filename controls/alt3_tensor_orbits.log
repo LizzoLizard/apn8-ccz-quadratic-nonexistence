@@ -1,0 +1,10 @@
+|H| (A,Cw pairs preserving A1) = 10752 ; |G| = 216760320
+rep 0 valid=1
+rep 1 valid=1
+rep 2 valid=1
+rep 3 valid=1
+rep 0: |Stab|=24 orbit=9031680 ; maps to reps: 24 0 0 0
+rep 1: |Stab|=8 orbit=27095040 ; maps to reps: 0 8 0 0
+rep 2: |Stab|=8 orbit=27095040 ; maps to reps: 0 0 8 0
+rep 3: |Stab|=24 orbit=9031680 ; maps to reps: 0 0 0 24
+SUM of 4 orbit sizes = 72253440
